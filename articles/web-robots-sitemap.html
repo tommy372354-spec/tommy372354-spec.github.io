@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>robots.txt와 sitemap.xml 작성법 | 워크플로우 노트</title>
+<meta name="description" content="검색 로봇에게 사이트 구조를 알려주는 두 파일. 실제로 쓰이는 문법만 골라 예제로 정리하고, 흔한 실수와 검색엔진 제출 방법을 설명합니다.">
+<link rel="canonical" href="https://tommy372354-spec.github.io/ju.wng_/articles/web-robots-sitemap.html">
+<meta name="google-adsense-account" content="ca-pub-1731677814641937">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1731677814641937" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="robots.txt와 sitemap.xml 작성법">
+<meta property="og:description" content="검색 로봇에게 사이트 구조를 알려주는 두 파일. 실제로 쓰이는 문법만 골라 예제로 정리하고, 흔한 실수와 검색엔진 제출 방법을 설명합니다.">
+<meta property="og:url" content="https://tommy372354-spec.github.io/ju.wng_/articles/web-robots-sitemap.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-11-17">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "robots.txt와 sitemap.xml 작성법", "description": "검색 로봇에게 사이트 구조를 알려주는 두 파일. 실제로 쓰이는 문법만 골라 예제로 정리하고, 흔한 실수와 검색엔진 제출 방법을 설명합니다.", "datePublished": "2026-11-17", "dateModified": "2026-11-17", "inLanguage": "ko", "author": {"@type": "Organization", "name": "워크플로우 노트 편집부"}, "publisher": {"@type": "Organization", "name": "워크플로우 노트"}, "mainEntityOfPage": "https://tommy372354-spec.github.io/ju.wng_/articles/web-robots-sitemap.html"}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <span><span class="brand-name">워크플로우 노트</span><span class="brand-sub">IT·AI 실전 활용 가이드</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">메뉴</button>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="../index.html">홈</a></li>
+        <li><a href="../category/ai.html">AI 활용</a></li>
+        <li><a href="../category/productivity.html">생산성·자동화</a></li>
+        <li><a href="../category/web.html" aria-current="page">웹·노코드</a></li>
+        <li><a href="../about.html">소개</a></li>
+        <li><a href="../contact.html">문의</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="container">
+    <div class="article-head">
+      <nav class="breadcrumb" aria-label="위치"><a href="../index.html">홈</a> <span aria-hidden="true">›</span> <a href="../category/web.html">웹·노코드</a> <span aria-hidden="true">›</span> <span>robots.txt·sitemap.xml</span></nav>
+      <h1>robots.txt와 sitemap.xml 작성법</h1>
+      <p class="dek">robots.txt는 출입 규칙, sitemap.xml은 목차입니다. 둘 다 10줄이면 충분합니다.</p>
+      <div class="article-meta">
+        <span><strong>카테고리</strong> 웹·노코드</span>
+        <span><strong>발행</strong> 2026년 11월 17일</span>
+        <span><strong>분량</strong> 읽는 시간 약 6분</span>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="prose">
+        <p>사이트를 만들어도 검색엔진이 언제 올지 모르면 답답합니다. robots.txt와 sitemap.xml은 검색엔진에게 <strong>무엇을 봐도 되는지</strong>와 <strong>무엇을 봐야 하는지</strong>를 알려주는 두 파일입니다.</p>
+        <p>둘 다 루트에 두는 텍스트 파일이고, 길게 쓸 필요가 없습니다. 이 글은 실제로 동작하는 문법만 골라 정리합니다.</p>
+        <h2 id="s1">robots.txt: 출입 규칙</h2>
+        <p>robots.txt는 사이트 루트(<code>https://example.com/robots.txt</code>)에 두는 파일입니다. 검색 로봇은 사이트를 크롤링하기 전에 이 파일을 먼저 읽습니다.</p>
+        <p>기본 문법은 네 가지입니다.</p>
+        <div class="table-wrap"><table><thead><tr><th>지시어</th><th>의미</th></tr></thead><tbody><tr><td>User-agent</td><td>규칙을 적용할 로봇 (<code>*</code>는 모든 로봇)</td></tr><tr><td>Allow</td><td>접근을 허용할 경로</td></tr><tr><td>Disallow</td><td>접근을 막을 경로</td></tr><tr><td>Sitemap</td><td>sitemap.xml의 절대 주소</td></tr></tbody></table></div>
+        <p>가장 단순한 예는 다음과 같습니다.</p>
+        <pre><code>User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml</code></pre>
+        <p>관리 화면이나 검색 결과에 노출되면 안 되는 페이지가 있다면 경로를 막습니다.</p>
+        <pre><code>User-agent: *
+Disallow: /admin/
+Disallow: /search
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml</code></pre>
+        <div class="callout warn"><span class="callout-title">Disallow: / 는 사이트 전체 차단입니다</span><p><code>Disallow: /</code>는 모든 페이지를 막는다는 뜻입니다. 개발 중에 넣고 배포 후 지우지 않으면, 사이트가 검색에 전혀 나오지 않습니다. 배포 전에 robots.txt를 반드시 확인하세요. 반대로 전체 공개라면 <code>Allow: /</code> 한 줄이면 충분합니다.</p></div>
+        <h3 id="s2">robots.txt의 한계</h3>
+        <p>robots.txt는 <strong>요청</strong>이지 강제가 아닙니다. 규칙을 무시하는 봇도 있고, 이미 색인된 페이지는 이 파일로 지워지지 않습니다. 검색에서 빼려면 페이지에 <code>noindex</code>를 넣거나 검색엔진의 삭제 도구를 써야 합니다.</p>
+        <p>또한 robots.txt로 막은 페이지는 검색엔진이 내용을 읽지 못합니다. 그래서 "색인은 하지 않되 링크는 따라가게" 하려면 robots.txt 대신 <code>noindex</code>를 쓰는 편이 정확합니다.</p>
+        <h2 id="s3">sitemap.xml: 목차</h2>
+        <p>sitemap.xml은 사이트의 URL 목록입니다. 검색엔진이 새 페이지를 빠르게 발견하도록 돕습니다.</p>
+        <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;urlset xmlns=&quot;http://www.sitemaps.org/schemas/sitemap/0.9&quot;&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/&lt;/loc&gt;
+    &lt;lastmod&gt;2026-11-17&lt;/lastmod&gt;
+  &lt;/url&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/articles/post-1.html&lt;/loc&gt;
+    &lt;lastmod&gt;2026-11-11&lt;/lastmod&gt;
+  &lt;/url&gt;
+&lt;/urlset&gt;</code></pre>
+        <p>자주 쓰이는 요소는 세 가지입니다.</p>
+        <ul><li><strong>loc</strong>: 페이지의 절대 주소 (필수)</li><li><strong>lastmod</strong>: 마지막 수정일 (YYYY-MM-DD)</li><li><strong>changefreq / priority</strong>: 과거에는 쓰였지만 지금은 대부분 무시됩니다</li></ul>
+        <p><code>lastmod</code>는 실제 수정일이어야 합니다. 모든 페이지에 같은 날짜를 넣거나 배포할 때마다 전체 날짜를 바꾸면, 검색엔진이 이 값을 신뢰하지 않게 됩니다.</p>
+        <div class="callout tip"><span class="callout-title">50,000개가 넘으면 나눠야 합니다</span><p>sitemap 하나에는 URL 50,000개, 압축 전 50MB까지 들어갑니다. 그보다 많으면 sitemap index 파일로 나눠 각 sitemap을 나열합니다. 소규모 사이트에서는 해당되지 않는 이야기입니다.</p></div>
+        <h2 id="s4">검색엔진에 알리기</h2>
+        <p>sitemap.xml을 두는 것만으로는 부족합니다. 검색엔진에 제출해야 빠르게 처리됩니다.</p>
+        <ul><li><strong>Google</strong>: Search Console → 색인 → Sitemaps에 주소 입력</li><li><strong>네이버</strong>: 네이버 서치어드바이저 → 요청 → 사이트맵 제출</li><li><strong>다음</strong>: 카카오 검색 등록 도구에서 사이트 등록 후 사이트맵 제출</li></ul>
+        <p>Search Console을 쓴다면 <code>robots.txt</code>에 Sitemap 줄을 넣는 것도 함께 하세요. 이중으로 알리는 셈이라 손해가 없습니다.</p>
+        <h2 id="s5">정적 사이트에서 자동으로 만들기</h2>
+        <p>페이지가 20개를 넘으면 sitemap을 손으로 관리하기 어렵습니다. 정적 사이트라면 배포 전에 스크립트로 생성하는 편이 안전합니다.</p>
+        <ul><li>HTML 파일 목록을 훑어 <code>loc</code>을 만든다</li><li>파일의 수정 시각이나 front matter의 날짜를 <code>lastmod</code>로 쓴다</li><li>제외할 페이지(404, 임시 페이지)는 목록에서 뺀다</li></ul>
+        <p>이 사이트도 같은 방식으로 sitemap을 생성합니다. 페이지를 추가할 때 sitemap을 잊어버리는 실수가 사라집니다.</p>
+        <h2 id="s6">흔한 실수</h2>
+        <ul class="checklist"><li>robots.txt에 <code>Disallow: /</code>가 남아 있다</li><li>sitemap.xml 주소가 상대 경로다 (절대 주소여야 함)</li><li>sitemap에 404 페이지나 리디렉션 주소가 들어 있다</li><li>lastmod가 실제 수정일과 다르다</li><li>robots.txt가 하위 폴더에 있다 (루트여야 함)</li><li>XML 문법 오류로 파싱이 안 된다</li><li>사이트맵을 제출했지만 색인 요청은 하지 않았다</li></ul>
+        <p>XML 오류는 대개 닫는 태그 누락이나 잘못된 문자(<code>&</code>) 때문입니다. URL 안의 <code>&</code>는 <code>&amp;</code>로 써야 합니다.</p>
+        <h2 id="s7">운영 중 점검</h2>
+        <p>배포한 뒤에는 한 달에 한 번, 두 파일이 실제로 의도대로 동작하는지 확인하세요. Search Console의 robots.txt 조회 도구로 robots.txt를 불러오면 파싱 오류가 바로 보입니다. sitemap은 제출 후 처리 상태가 '성공'으로 표시되는지, 발견된 URL 수가 실제 페이지 수와 비슷한지 봅니다. 페이지를 새로 만들었는데 sitemap의 URL 수가 늘지 않았다면, 생성 스크립트가 그 페이지를 빠뜨린 것입니다. 사이트를 크게 개편했다면 주소를 유지하는 편이 좋습니다. 기존 주소를 바꿀 때는 새 주소로 301 리디렉션을 걸어야 기존 검색 순위가 이어집니다.</p>
+        <h2 id="s8">정리</h2>
+        <p>robots.txt는 "무엇을 봐도 되는지", sitemap.xml은 "무엇을 봐야 하는지"를 알려줍니다. 전체 공개 사이트라면 두 파일 모두 열 줄 이내로 끝납니다.</p>
+        <p>배포 전에 이 두 파일을 확인하는 습관을 들이세요. 특히 robots.txt의 <code>Disallow</code>는 한 글자 실수로 사이트 전체를 검색에서 사라지게 만들 수 있습니다.</p>
+      </div>
+
+      <aside class="toc" aria-label="목차">
+        <h2>목차</h2>
+        <ol>
+          <li><a href="#s1">robots.txt: 출입 규칙</a></li>
+<li><a href="#s3">sitemap.xml: 목차</a></li>
+<li><a href="#s4">검색엔진에 알리기</a></li>
+<li><a href="#s5">정적 사이트에서 자동으로 만들기</a></li>
+<li><a href="#s6">흔한 실수</a></li>
+<li><a href="#s7">운영 중 점검</a></li>
+<li><a href="#s8">정리</a></li>
+        </ol>
+        <div class="toc-note">이 글은 실제로 사용해 본 절차와 판단 기준을 바탕으로 작성했습니다.</div>
+      </aside>
+    </div>
+  </article>
+
+  <section class="related">
+    <div class="container">
+      <h2>이어서 읽으면 좋은 글</h2>
+      <div class="grid">
+                <article class="card"><span class="tag web">웹·노코드</span><h3><a href="web-seo-meta.html">SEO 기본 메타태그 체크리스트</a></h3><p>SEO 메타태그</p></article>
+        <article class="card"><span class="tag web">웹·노코드</span><h3><a href="web-github-pages.html">GitHub Pages로 무료 정적 사이트 배포하기</a></h3><p>GitHub Pages 배포</p></article>
+        <article class="card"><span class="tag web">웹·노코드</span><h3><a href="web-https-hosting.html">HTTPS와 정적 호스팅은 어떻게 동작할까</a></h3><p>HTTPS·정적 호스팅 원리</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">W</span>
+          <span><span class="brand-name">워크플로우 노트</span><span class="brand-sub">IT·AI 실전 활용 가이드</span></span>
+        </a>
+        <p>일과 공부에 바로 쓰는 IT·AI 활용법을 정리합니다. 도구 소개보다 재현 가능한 절차와 판단 기준에 집중합니다.</p>
+      </div>
+      <nav class="footer-links" aria-label="사이트 정보">
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+        <a href="../contact.html">문의하기</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 워크플로우 노트. All rights reserved.</span>
+      <span>이 사이트는 Google AdSense 광고를 통해 운영됩니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
