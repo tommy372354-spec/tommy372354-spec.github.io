@@ -89,7 +89,7 @@
         <p><code>og:image</code>는 1200×630 비율이 가장 안정적입니다. 이미지가 없으면 카드가 밋밋해지고 클릭률이 떨어집니다.</p>
         <h2 id="s7">모든 페이지에 공통인 태그</h2>
         <div class="table-wrap"><table><thead><tr><th>태그</th><th>역할</th><th>흔한 실수</th></tr></thead><tbody><tr><td>charset</td><td>문자 인코딩</td><td>UTF-8이 아닐 때 한글 깨짐</td></tr><tr><td>viewport</td><td>모바일 화면 대응</td><td>없으면 모바일에서 축소되어 보임</td></tr><tr><td>lang</td><td>문서 언어</td><td><code>ko</code> 대신 <code>en</code>으로 두는 경우</td></tr><tr><td>robots</td><td>색인 여부</td><td>전체 페이지에 noindex가 들어감</td></tr><tr><td>icon</td><td>파비콘</td><td>파일이 없어 404</td></tr></tbody></table></div>
-        <div class="callout warn"><span class="callout-title">noindex를 전체에 넣지 마세요</span><p>개발 중 색인을 막으려고 <code><meta name="robots" content="noindex"></code>를 넣고 배포 후 지우지 않는 경우가 있습니다. 이 태그가 있으면 검색에 절대 나오지 않습니다. 배포 전 체크리스트에 반드시 포함하세요.</p></div>
+        <div class="callout warn"><span class="callout-title">noindex를 전체에 넣지 마세요</span><p>개발 중 색인을 막으려고 <code>&lt;meta name="robots" content="noindex"&gt;</code>를 넣고 배포 후 지우지 않는 경우가 있습니다. 이 태그가 있으면 검색에 절대 나오지 않습니다. 배포 전 체크리스트에 반드시 포함하세요.</p></div>
         <h2 id="s8">구조화 데이터</h2>
         <p>검색엔진이 페이지 유형을 이해하도록 JSON-LD를 넣습니다. 글 페이지라면 Article, 사이트 전체라면 WebSite, 자주 묻는 질문이 있으면 FAQPage를 씁니다.</p>
         <pre><code>&lt;script type=&quot;application/ld+json&quot;&gt;
@@ -108,7 +108,7 @@
         <ul class="checklist"><li>모든 페이지에 고유한 title이 있다</li><li>description이 페이지마다 다르다</li><li>canonical이 실제 주소와 일치한다</li><li>og:title, og:description, og:image가 있다</li><li><code>lang="ko"</code>가 설정되어 있다</li><li>viewport 메타태그가 있다</li><li>noindex가 남아 있지 않다</li><li>파비콘 파일이 실제로 존재한다</li><li>h1이 페이지에 하나 있다</li><li>이미지에 alt가 있다</li></ul>
         <h2 id="s11">정리</h2>
         <p>SEO 메타태그는 화려한 기술이 아닙니다. 페이지마다 고유한 제목과 설명을 쓰고, 대표 주소를 명확히 하고, 공유 카드를 준비하는 일입니다. 10분이면 끝나고, 효과는 몇 달간 이어집니다.</p>
-        <p>새 글을 쓸 때마다 같은 순서로 확인하려면, 글 템플릿의 <code><head></code> 부분에 이 태그들을 미리 넣어 두세요. 빈칸만 채우면 되는 구조가 가장 오래 갑니다.</p>
+        <p>새 글을 쓸 때마다 같은 순서로 확인하려면, 글 템플릿의 <code>&lt;head&gt;</code> 부분에 이 태그들을 미리 넣어 두세요. 빈칸만 채우면 되는 구조가 가장 오래 갑니다.</p>
       </div>
 
       <aside class="toc" aria-label="목차">

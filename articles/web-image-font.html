@@ -74,7 +74,7 @@
         <p><code>width</code>와 <code>height</code>를 함께 적는 것이 중요합니다. 이 값이 없으면 이미지가 로드될 때 레이아웃이 밀리면서 <strong>화면이 흔들리는 현상(CLS)</strong>이 생깁니다.</p>
         <h2 id="s3">2단계: 형식 선택</h2>
         <div class="table-wrap"><table><thead><tr><th>형식</th><th>적합한 용도</th><th>특징</th></tr></thead><tbody><tr><td>WebP</td><td>사진, 일반 이미지</td><td>JPEG보다 25~35% 작고 투명도 지원</td></tr><tr><td>AVIF</td><td>고화질 사진</td><td>더 작지만 인코딩이 느리고 지원 편차</td></tr><tr><td>JPEG</td><td>사진 (호환성 우선)</td><td>모든 곳에서 열림</td></tr><tr><td>PNG</td><td>로고, 아이콘, 스크린샷</td><td>무손실, 사진에는 부적합</td></tr><tr><td>SVG</td><td>아이콘, 도형, 로고</td><td>확대해도 선명, 파일이 작음</td></tr></tbody></table></div>
-        <p>지금은 WebP를 기본으로 쓰고, JPEG를 대체 형식으로 함께 두는 방식이 무난합니다. <code><picture></code> 태그로 두 형식을 함께 제공하면 브라우저가 알아서 고릅니다.</p>
+        <p>지금은 WebP를 기본으로 쓰고, JPEG를 대체 형식으로 함께 두는 방식이 무난합니다. <code>&lt;picture&gt;</code> 태그로 두 형식을 함께 제공하면 브라우저가 알아서 고릅니다.</p>
         <pre><code>&lt;picture&gt;
   &lt;source srcset=&quot;photo.webp&quot; type=&quot;image/webp&quot;&gt;
   &lt;img src=&quot;photo.jpg&quot; alt=&quot;설명&quot; width=&quot;800&quot; height=&quot;600&quot;&gt;

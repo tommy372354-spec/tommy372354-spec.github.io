@@ -107,7 +107,7 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
         <p>이 사이트도 같은 방식으로 sitemap을 생성합니다. 페이지를 추가할 때 sitemap을 잊어버리는 실수가 사라집니다.</p>
         <h2 id="s6">흔한 실수</h2>
         <ul class="checklist"><li>robots.txt에 <code>Disallow: /</code>가 남아 있다</li><li>sitemap.xml 주소가 상대 경로다 (절대 주소여야 함)</li><li>sitemap에 404 페이지나 리디렉션 주소가 들어 있다</li><li>lastmod가 실제 수정일과 다르다</li><li>robots.txt가 하위 폴더에 있다 (루트여야 함)</li><li>XML 문법 오류로 파싱이 안 된다</li><li>사이트맵을 제출했지만 색인 요청은 하지 않았다</li></ul>
-        <p>XML 오류는 대개 닫는 태그 누락이나 잘못된 문자(<code>&</code>) 때문입니다. URL 안의 <code>&</code>는 <code>&amp;</code>로 써야 합니다.</p>
+        <p>XML 오류는 대개 닫는 태그 누락이나 잘못된 문자(<code>&amp;</code>) 때문입니다. URL 안의 <code>&amp;</code>는 <code>&amp;amp;</code>로 써야 합니다.</p>
         <h2 id="s7">운영 중 점검</h2>
         <p>배포한 뒤에는 한 달에 한 번, 두 파일이 실제로 의도대로 동작하는지 확인하세요. Search Console의 robots.txt 조회 도구로 robots.txt를 불러오면 파싱 오류가 바로 보입니다. sitemap은 제출 후 처리 상태가 '성공'으로 표시되는지, 발견된 URL 수가 실제 페이지 수와 비슷한지 봅니다. 페이지를 새로 만들었는데 sitemap의 URL 수가 늘지 않았다면, 생성 스크립트가 그 페이지를 빠뜨린 것입니다. 사이트를 크게 개편했다면 주소를 유지하는 편이 좋습니다. 기존 주소를 바꿀 때는 새 주소로 301 리디렉션을 걸어야 기존 검색 순위가 이어집니다.</p>
         <h2 id="s8">정리</h2>
