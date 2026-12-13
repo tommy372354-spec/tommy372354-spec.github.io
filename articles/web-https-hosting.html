@@ -17,7 +17,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "HTTPS와 정적 호스팅은 어떻게 동작할까", "description": "인증서가 발급되는 원리와 CDN이 파일을 전달하는 방식. 정적 호스팅의 구조, HTTPS가 필요한 이유, 자주 겪는 인증서 문제를 정리했습니다.", "datePublished": "2026-11-27", "dateModified": "2026-11-27", "inLanguage": "ko", "author": {"@type": "Organization", "name": "워크플로우 노트 편집부"}, "publisher": {"@type": "Organization", "name": "워크플로우 노트"}, "mainEntityOfPage": "https://tommy372354-spec.github.io/articles/web-https-hosting.html"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "HTTPS와 정적 호스팅은 어떻게 동작할까", "description": "인증서가 발급되는 원리와 CDN이 파일을 전달하는 방식. 정적 호스팅의 구조, HTTPS가 필요한 이유, 자주 겪는 인증서 문제를 정리했습니다.", "datePublished": "2026-11-27", "dateModified": "2026-12-13", "inLanguage": "ko", "author": {"@type": "Organization", "name": "워크플로우 노트 편집부"}, "publisher": {"@type": "Organization", "name": "워크플로우 노트"}, "mainEntityOfPage": "https://tommy372354-spec.github.io/articles/web-https-hosting.html"}
 </script>
 </head>
 <body>
@@ -36,6 +36,7 @@
         <li><a href="../category/ai.html">AI 활용</a></li>
         <li><a href="../category/productivity.html">생산성·자동화</a></li>
         <li><a href="../category/web.html" aria-current="page">웹·노코드</a></li>
+        <li><a href="../tools/index.html">도구</a></li>
         <li><a href="../about.html">소개</a></li>
         <li><a href="../contact.html">문의</a></li>
       </ul>
@@ -52,7 +53,8 @@
       <div class="article-meta">
         <span><strong>카테고리</strong> 웹·노코드</span>
         <span><strong>발행</strong> 2026년 11월 27일</span>
-        <span><strong>분량</strong> 읽는 시간 약 8분</span>
+        <span><strong>최종 확인</strong> 2026년 12월 13일</span>
+        <span><strong>분량</strong> 읽는 시간 약 10분</span>
       </div>
     </div>
 
@@ -85,9 +87,33 @@
         <p>정적 호스팅에서는 호스팅 서비스의 설정이나 <code>_redirects</code> 같은 파일로 처리합니다. GitHub Pages는 HTTPS 강제 옵션을 제공하고, <code>www</code>와 루트 중 하나를 대표로 정해 나머지를 리디렉션합니다.</p>
         <h2 id="s7">자주 겪는 문제</h2>
         <ul><li><strong>혼합 콘텐츠</strong>: HTTPS 페이지에서 <code>http://</code> 이미지나 스크립트를 불러오면 브라우저가 차단합니다. 모든 외부 리소스를 <code>https://</code>로 바꾸세요.</li><li><strong>인증서 만료</strong>: 자동 갱신 실패가 원인인 경우가 많습니다.</li><li><strong>도메인 불일치</strong>: 인증서가 <code>www</code>용인데 루트 도메인으로 접속하면 경고가 뜹니다.</li><li><strong>DNS 전파 지연</strong>: 도메인을 바꾼 직후에는 지역에 따라 다른 서버로 연결됩니다.</li><li><strong>캐시된 리디렉션</strong>: 브라우저가 이전 리디렉션을 기억해 계속 다른 곳으로 보냅니다. 시크릿 창에서 확인하세요.</li></ul>
-        <h2 id="s8">정리</h2>
+        <h2 id="s8">명령어로 직접 진단하기</h2>
+        <p>사이트가 안 열리면 브라우저만 보지 말고, 어느 단계에서 막혔는지 명령으로 확인하세요. 아래는 맥·리눅스 터미널 기준이고, 윈도우는 파워셸에서 <code>curl.exe</code>로 실행하면 됩니다.</p>
+        <div class="table-wrap"><table><thead><tr><th>상황</th><th>명령</th><th>보는 것</th></tr></thead><tbody><tr><td>DNS가 의심된다</td><td><code>dig example.com +short</code> 또는 <code>nslookup example.com</code></td><td>IP가 나오는가</td></tr><tr><td>연결·HTTPS가 의심된다</td><td><code>curl -I https://example.com</code></td><td>상태 코드, 서버 헤더, 리디렉션</td></tr><tr><td>인증서가 의심된다</td><td><code>openssl s_client -connect example.com:443 -servername example.com &lt;/dev/null</code></td><td>인증서 발급자, 만료일, 체인 오류</td></tr><tr><td>오래된 페이지가 보인다</td><td><code>curl -I https://example.com/page</code></td><td>cache-control, age 헤더</td></tr><tr><td>파일이 올라갔는가</td><td><code>curl -o /dev/null -w "%{http_code}\n" https://example.com/page</code></td><td>200/404</td></tr><tr><td>리디렉션을 따라간다</td><td><code>curl -IL https://example.com</code></td><td>최종 주소와 코드</td></tr></tbody></table></div>
+        <p><code>curl -I</code>는 본문을 받지 않고 헤더만 보므로 빠릅니다. 301·302가 여러 번 나오면 리디렉션이 꼬인 것이고, 403이 나오면 인증서 문제가 아니라 접근 제한이나 WAF일 가능성이 큽니다.</p>
+        <div class="callout tip"><span class="callout-title">상태 코드를 먼저 읽으세요</span><p>페이지가 안 보일 때 상태 코드 하나만 알아도 방향이 정해집니다. 404는 파일 경로, 403은 권한, 500은 서버 오류, 3xx는 리디렉션입니다. 200인데 화면이 이상하면 그때부터 캐시와 CSS를 봅니다.</p></div>
+        <h2 id="s9">대표적인 문제를 푸는 순서</h2>
+        <p>같은 증상이라도 원인이 여러 개일 수 있습니다. 비용이 낮은 것부터 확인하세요.</p>
+        <ol><li><strong>시크릿 창에서 다시 연다</strong> — 내 브라우저 캐시·쿠키·리디렉션 캐시를 배제합니다.</li><li><strong>다른 기기·다른 네트워크에서 연다</strong> — 내 네트워크 DNS를 배제합니다.</li><li><strong><code>curl -I</code>로 상태 코드를 확인한다</strong> — 서버 응답을 확인합니다.</li><li><strong><code>dig</code>로 IP를 확인한다</strong> — DNS를 확인합니다.</li><li><strong>인증서를 확인한다</strong> — 도메인 불일치·만료를 확인합니다.</li></ol>
+        <p>이 순서대로 하면 대부분 5분 안에 원인이 나옵니다. 반대로 인증서부터 들어가면 시간을 버립니다. 실제로 가장 흔한 원인은 캐시와 DNS입니다.</p>
+        <h2 id="s10">정적 호스팅의 숨은 제한</h2>
+        <p>무료 정적 호스팅은 편하지만 한계가 있습니다. 사이트를 키울 계획이라면 미리 알아두세요.</p>
+        <ul><li><strong>빌드·배포 횟수</strong>: 제공자마다 시간당·일당 제한이 있습니다. 자동 배포를 걸어 둘 때 특히 중요합니다.</li><li><strong>저장소·트래픽 용량</strong>: 큰 동영상이나 이미지 다수를 두기에는 부적합니다. 미디어는 별도 스토리지로 분리하세요.</li><li><strong>서버 측 처리 불가</strong>: 로그인, 결제, 폼 처리 서버 로직은 외부 서비스를 붙여야 합니다.</li><li><strong>비공개 저장소</strong>: 호스팅 요금제에 따라 비공개 저장소의 Pages가 제한될 수 있습니다.</li></ul>
+        <p>제한에 부딪히는 순간은 대개 트래픽이 늘었을 때가 아니라, 백업이나 프리뷰 배포를 붙일 때입니다. 그 전에 한 번 읽어 두면 당황하지 않습니다.</p>
+        <h2 id="s11">자주 묻는 질문</h2>
+        <p><strong>HTTP→HTTPS 리디렉션은 어디서 하나요?</strong> GitHub Pages는 설정의 'Enforce HTTPS'로 처리합니다. 다른 호스팅은 보통 설정 메뉴에 있고, 없으면 호스팅 서비스의 리디렉션 파일이나 DNS 프록시 설정을 쓸니다. 서버 코드를 쓸 수 없는 정적 사이트에서는 호스팅 기능에 의존합니다.</p>
+        <p><strong>무료 인증서를 써도 되나요?</strong> 일반적인 블로그·소개 사이트에는 충분합니다. 다만 자동 갱신이 실패했을 때 직접 알아차려야 하므로, 만료 30일 전에 확인하는 일정을 넣어 두세요.</p>
+        <p><strong>CDN 캐시는 얼마나 걸리나요?</strong> 제공자와 설정에 따라 다르지만, 대개 수 분에서 수십 분입니다. 배포 후 바로 확인해 바뀐 것이 없다고 판단하지 마세요. URL 뒤에 <code>?v=2</code>처럼 임시 파라미터를 붙이면 캐시를 피해 확인할 수 있는 경우가 많습니다.</p>
+        <p><strong>www와 루트 중 어느 것을 대표로 둘까요?</strong> 둘 다 가능합니다. 다만 하나를 골라 나머지를 그쪽으로 301하고, canonical과 sitemap도 같은 주소를 쓰도록 통일하세요. 둘 다 그대로 두면 검색엔진이 중복으로 판단할 수 있습니다.</p>
+        <p><strong>사이트가 갑자기 '안전하지 않음'으로 보입니다.</strong> 인증서 만료, 도메인 불일치, 혹은 페이지 안의 <code>http://</code> 리소스(혼합 콘텐츠)가 원인입니다. 개발자 도구의 콘솔에서 차단된 리소스 주소를 먼저 확인하세요.</p>
+        <h2 id="s12">정리</h2>
         <p>정적 호스팅은 "파일을 그대로 전달하는 구조"이고, HTTPS는 "그 전달을 암호화하고 서버 신원을 확인하는 층"입니다. 둘 다 호스팅 서비스가 대부분 자동으로 처리합니다.</p>
         <p>알아두면 좋은 것은 <strong>문제가 생겼을 때 어디를 볼지</strong>입니다. 페이지가 안 열리면 DNS와 인증서, 내용이 안 바뀌면 캐시, 일부만 깨지면 혼합 콘텐츠를 먼저 확인하세요.</p>
+
+        <div class="author-box">
+          <p><strong>워크플로우 노트 편집부</strong> — 이 글은 문서 작성·데이터 정리·사이트 운영을 직접 하면서 확인한 절차만 정리합니다. 화면과 명령은 2026년 12월 기준으로 다시 확인했고, 그 이후 바뀐 내용은 글 아래에 날짜와 함께 남깁니다.</p>
+          <p class="author-links">편집 원칙과 검수 기준은 <a href="../about.html#editorial">소개 페이지의 편집 원칙</a>에서, 오류 제보와 정정 요청은 <a href="../contact.html">문의 페이지</a>에서 받습니다. 이 글에서 틀린 부분을 찾으셨다면 알려 주세요. 확인 후 본문을 고치고 확인 날짜를 갱신합니다.</p>
+        </div>
       </div>
 
       <aside class="toc" aria-label="목차">
@@ -100,7 +126,11 @@
 <li><a href="#s5">HTTPS가 필수가 된 이유</a></li>
 <li><a href="#s6">리디렉션 정리</a></li>
 <li><a href="#s7">자주 겪는 문제</a></li>
-<li><a href="#s8">정리</a></li>
+<li><a href="#s8">명령어로 직접 진단하기</a></li>
+<li><a href="#s9">대표적인 문제를 푸는 순서</a></li>
+<li><a href="#s10">정적 호스팅의 숨은 제한</a></li>
+<li><a href="#s11">자주 묻는 질문</a></li>
+<li><a href="#s12">정리</a></li>
         </ol>
         <div class="toc-note">이 글은 실제로 사용해 본 절차와 판단 기준을 바탕으로 작성했습니다.</div>
       </aside>

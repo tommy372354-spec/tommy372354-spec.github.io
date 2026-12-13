@@ -17,7 +17,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "robots.txt와 sitemap.xml 작성법", "description": "검색 로봇에게 사이트 구조를 알려주는 두 파일. 실제로 쓰이는 문법만 골라 예제로 정리하고, 흔한 실수와 검색엔진 제출 방법을 설명합니다.", "datePublished": "2026-11-17", "dateModified": "2026-11-17", "inLanguage": "ko", "author": {"@type": "Organization", "name": "워크플로우 노트 편집부"}, "publisher": {"@type": "Organization", "name": "워크플로우 노트"}, "mainEntityOfPage": "https://tommy372354-spec.github.io/articles/web-robots-sitemap.html"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "robots.txt와 sitemap.xml 작성법", "description": "검색 로봇에게 사이트 구조를 알려주는 두 파일. 실제로 쓰이는 문법만 골라 예제로 정리하고, 흔한 실수와 검색엔진 제출 방법을 설명합니다.", "datePublished": "2026-11-17", "dateModified": "2026-12-13", "inLanguage": "ko", "author": {"@type": "Organization", "name": "워크플로우 노트 편집부"}, "publisher": {"@type": "Organization", "name": "워크플로우 노트"}, "mainEntityOfPage": "https://tommy372354-spec.github.io/articles/web-robots-sitemap.html"}
 </script>
 </head>
 <body>
@@ -36,6 +36,7 @@
         <li><a href="../category/ai.html">AI 활용</a></li>
         <li><a href="../category/productivity.html">생산성·자동화</a></li>
         <li><a href="../category/web.html" aria-current="page">웹·노코드</a></li>
+        <li><a href="../tools/index.html">도구</a></li>
         <li><a href="../about.html">소개</a></li>
         <li><a href="../contact.html">문의</a></li>
       </ul>
@@ -52,7 +53,8 @@
       <div class="article-meta">
         <span><strong>카테고리</strong> 웹·노코드</span>
         <span><strong>발행</strong> 2026년 11월 17일</span>
-        <span><strong>분량</strong> 읽는 시간 약 6분</span>
+        <span><strong>최종 확인</strong> 2026년 12월 13일</span>
+        <span><strong>분량</strong> 읽는 시간 약 8분</span>
       </div>
     </div>
 
@@ -110,9 +112,61 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
         <p>XML 오류는 대개 닫는 태그 누락이나 잘못된 문자(<code>&amp;</code>) 때문입니다. URL 안의 <code>&amp;</code>는 <code>&amp;amp;</code>로 써야 합니다.</p>
         <h2 id="s7">운영 중 점검</h2>
         <p>배포한 뒤에는 한 달에 한 번, 두 파일이 실제로 의도대로 동작하는지 확인하세요. Search Console의 robots.txt 조회 도구로 robots.txt를 불러오면 파싱 오류가 바로 보입니다. sitemap은 제출 후 처리 상태가 '성공'으로 표시되는지, 발견된 URL 수가 실제 페이지 수와 비슷한지 봅니다. 페이지를 새로 만들었는데 sitemap의 URL 수가 늘지 않았다면, 생성 스크립트가 그 페이지를 빠뜨린 것입니다. 사이트를 크게 개편했다면 주소를 유지하는 편이 좋습니다. 기존 주소를 바꿀 때는 새 주소로 301 리디렉션을 걸어야 기존 검색 순위가 이어집니다.</p>
-        <h2 id="s8">정리</h2>
+        <h2 id="s8">사이트맵을 스크립트로 만들기</h2>
+        <p>페이지가 20개를 넘으면 손으로 관리하지 마세요. 아래는 빌드 폴더를 훑어 사이트맵을 만드는 짧은 예입니다.</p>
+        <pre><code>import os
+from datetime import date
+
+BASE = &quot;https://example.com&quot;
+ROOT = &quot;public&quot;
+EXCLUDE = {&quot;404.html&quot;}
+
+urls = []
+for dirpath, _, files in os.walk(ROOT):
+    for name in files:
+        if not name.endswith(&quot;.html&quot;) or name in EXCLUDE:
+            continue
+        path = os.path.join(dirpath, name)
+        rel = os.path.relpath(path, ROOT).replace(&quot;\\&quot;, &quot;/&quot;)
+        if rel == &quot;index.html&quot;:
+            loc = BASE + &quot;/&quot;
+        elif rel.endswith(&quot;/index.html&quot;):
+            loc = BASE + &quot;/&quot; + rel[: -len(&quot;index.html&quot;)]
+        else:
+            loc = BASE + &quot;/&quot; + rel
+        urls.append((loc, date.fromtimestamp(os.path.getmtime(path)).isoformat()))
+
+lines = [&#x27;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#x27;,
+         &#x27;&lt;urlset xmlns=&quot;http://www.sitemaps.org/schemas/sitemap/0.9&quot;&gt;&#x27;]
+for loc, lastmod in sorted(urls):
+    lines += [&quot;  &lt;url&gt;&quot;, f&quot;    &lt;loc&gt;{loc}&lt;/loc&gt;&quot;, f&quot;    &lt;lastmod&gt;{lastmod}&lt;/lastmod&gt;&quot;, &quot;  &lt;/url&gt;&quot;]
+lines.append(&quot;&lt;/urlset&gt;&quot;)
+open(os.path.join(ROOT, &quot;sitemap.xml&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;).write(&quot;\n&quot;.join(lines) + &quot;\n&quot;)
+print(len(urls), &quot;urls&quot;)</code></pre>
+        <p>이 스크립트의 핵심은 두 가지입니다. <code>index.html</code>을 폴더 주소로 바꿔 중복을 막는 것, 그리고 404처럼 색인할 필요가 없는 파일을 빼는 것입니다. 배포 전에 자동으로 돌려면 빌드 스크립트 맨 끝에 한 줄로 붙이세요.</p>
+        <div class="callout warn"><span class="callout-title">URL 안의 &는 반드시 이스케이프</span><p>쿼리 문자열이 들어간 주소를 그대로 넣으면 XML 파싱 오류가 납니다. <code>&amp;</code>는 <code>&amp;amp;</code>로 바꿔야 합니다. 색인할 주소에 쿼리 문자열을 넣는 것 자체를 권하지 않습니다.</p></div>
+        <h2 id="s9">검색엔진이 알려주는 오류와 대응</h2>
+        <p>사이트맵을 제출하면 처리 결과가 나옵니다. 자주 보이는 메시지와 대응은 다음과 같습니다.</p>
+        <div class="table-wrap"><table><thead><tr><th>메시지</th><th>의미</th><th>먼저 볼 것</th></tr></thead><tbody><tr><td>가져올 수 없음</td><td>파일을 받지 못했음</td><td>주소가 정확한지, 200으로 열리는지</td></tr><tr><td>색인이 생성되지 않음</td><td>받았는데 색인하지 않음</td><td>응답 본문의 첫 부분이 HTML인지</td></tr><tr><td>URL이 허용되지 않음</td><td>robots로 막혀 있음</td><td>robots.txt의 Disallow</td></tr><tr><td>사이트맵에 오류가 있음</td><td>XML 문법 문제</td><td>태그 닫힘, <code>&amp;</code> 이스케이프</td></tr><tr><td>발견된 URL 0개</td><td>주소가 모두 틀렸거나 빈 파일</td><td>loc 주소의 도메인</td></tr></tbody></table></div>
+        <p>"가져올 수 없음"은 빈도가 높은데, 원인의 대부분은 파일 내용이 아니라 <strong>응답 상태</strong>입니다. 호스팅이 404나 403을 돌려주면 내용이 맞아도 읽지 못합니다. 브라우저 주소창에 사이트맵 주소를 직접 넣어 열리는지 먼저 확인하세요.</p>
+        <h2 id="s10">robots.txt를 안전하게 바꾸는 법</h2>
+        <p>robots.txt는 한 줄로 사이트 전체가 막히는 파일입니다. 그래서 안전하게 바꾸는 순서를 정해 두어야 합니다. 한 줄이 사이트 전체를 막기 때문에, 바꿀 때는 다음 순서를 지키세요.</p>
+        <ol><li>바꾸기 전 파일을 복사해 <code>robots.txt.bak</code>으로 둔다.</li><li>로컬에서 <code>Allow: /</code>와 <code>Sitemap:</code>이 살아 있는지 본다.</li><li>배포 후 바로 <code>https://도메인/robots.txt</code>를 열어 확인한다.</li><li>검색엔진의 robots.txt 조회 도구로 파싱 오류가 없는지 본다.</li></ol>
+        <p>특정 폴더를 막아야 한다면 <code>Disallow: /폴더/</code>처럼 끝에 슬래시를 붙이세요. 슬래시가 없으면 <code>/폴더2/</code>까지 걸리는 경우가 있습니다.</p>
+        <h2 id="s11">자주 묻는 질문</h2>
+        <p><strong>사이트맵이 없어도 색인되나요?</strong> 됩니다. 다만 발견이 느립니다. 새 글을 빨리 노출하려면 사이트맵과 내부 링크가 함께 있어야 합니다. 사이트맵만 있고 링크가 없는 페이지는 색인이 늦어집니다.</p>
+        <p><strong>lastmod를 배포할 때마다 바꿔도 되나요?</strong> 권하지 않습니다. 실제 내용이 바뀌지 않았는데 날짜만 바뀌면 검색엔진이 lastmod를 신뢰하지 않게 됩니다. 글을 고쳤을 때만 그 글의 날짜를 바꾸세요.</p>
+        <p><strong>비공개로 둘 페이지는 어떻게 처리하나요?</strong> robots.txt로 막지 말고 <code>noindex</code>를 쓰세요. robots로 막으면 페이지 내용을 읽지 못해 noindex도 보지 못합니다. 링크는 살리고 색인만 막으려면 noindex가 정확합니다.</p>
+        <p><strong>사이트맵을 여러 개로 나누어야 하나요?</strong> URL이 5만 개를 넘을 때만 나누면 됩니다. 블로그 규모에서는 하나로 충분합니다. 다만 종류가 다르면(글·이미지·동영상) 별도 사이트맵을 두는 경우가 있습니다.</p>
+        <p><strong>네이버·다음에도 제출해야 하나요?</strong> 한국 사용자를 대상으로 한다면 이득이 있습니다. 구글만 제출하면 네이버 검색 노출이 늦어질 수 있습니다.</p>
+        <h2 id="s12">정리</h2>
         <p>robots.txt는 "무엇을 봐도 되는지", sitemap.xml은 "무엇을 봐야 하는지"를 알려줍니다. 전체 공개 사이트라면 두 파일 모두 열 줄 이내로 끝납니다.</p>
         <p>배포 전에 이 두 파일을 확인하는 습관을 들이세요. 특히 robots.txt의 <code>Disallow</code>는 한 글자 실수로 사이트 전체를 검색에서 사라지게 만들 수 있습니다.</p>
+
+        <div class="author-box">
+          <p><strong>워크플로우 노트 편집부</strong> — 이 글은 문서 작성·데이터 정리·사이트 운영을 직접 하면서 확인한 절차만 정리합니다. 화면과 명령은 2026년 12월 기준으로 다시 확인했고, 그 이후 바뀐 내용은 글 아래에 날짜와 함께 남깁니다.</p>
+          <p class="author-links">편집 원칙과 검수 기준은 <a href="../about.html#editorial">소개 페이지의 편집 원칙</a>에서, 오류 제보와 정정 요청은 <a href="../contact.html">문의 페이지</a>에서 받습니다. 이 글에서 틀린 부분을 찾으셨다면 알려 주세요. 확인 후 본문을 고치고 확인 날짜를 갱신합니다.</p>
+        </div>
       </div>
 
       <aside class="toc" aria-label="목차">
@@ -124,7 +178,11 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
 <li><a href="#s5">정적 사이트에서 자동으로 만들기</a></li>
 <li><a href="#s6">흔한 실수</a></li>
 <li><a href="#s7">운영 중 점검</a></li>
-<li><a href="#s8">정리</a></li>
+<li><a href="#s8">사이트맵을 스크립트로 만들기</a></li>
+<li><a href="#s9">검색엔진이 알려주는 오류와 대응</a></li>
+<li><a href="#s10">robots.txt를 안전하게 바꾸는 법</a></li>
+<li><a href="#s11">자주 묻는 질문</a></li>
+<li><a href="#s12">정리</a></li>
         </ol>
         <div class="toc-note">이 글은 실제로 사용해 본 절차와 판단 기준을 바탕으로 작성했습니다.</div>
       </aside>

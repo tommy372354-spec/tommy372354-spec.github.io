@@ -17,7 +17,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "클라우드 파일 폴더링 규칙: 3단계 구조와 이름 규칙", "description": "폴더는 얕게, 이름은 기계적으로. 구글 드라이브·원드라이브에서 검색 가능한 상태를 유지하는 폴더 깊이, 명명 규칙, 권한 관리 원칙을 정리했습니다.", "datePublished": "2026-11-25", "dateModified": "2026-11-25", "inLanguage": "ko", "author": {"@type": "Organization", "name": "워크플로우 노트 편집부"}, "publisher": {"@type": "Organization", "name": "워크플로우 노트"}, "mainEntityOfPage": "https://tommy372354-spec.github.io/articles/prod-cloud-folders.html"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "클라우드 파일 폴더링 규칙: 3단계 구조와 이름 규칙", "description": "폴더는 얕게, 이름은 기계적으로. 구글 드라이브·원드라이브에서 검색 가능한 상태를 유지하는 폴더 깊이, 명명 규칙, 권한 관리 원칙을 정리했습니다.", "datePublished": "2026-11-25", "dateModified": "2026-12-13", "inLanguage": "ko", "author": {"@type": "Organization", "name": "워크플로우 노트 편집부"}, "publisher": {"@type": "Organization", "name": "워크플로우 노트"}, "mainEntityOfPage": "https://tommy372354-spec.github.io/articles/prod-cloud-folders.html"}
 </script>
 </head>
 <body>
@@ -36,6 +36,7 @@
         <li><a href="../category/ai.html">AI 활용</a></li>
         <li><a href="../category/productivity.html" aria-current="page">생산성·자동화</a></li>
         <li><a href="../category/web.html">웹·노코드</a></li>
+        <li><a href="../tools/index.html">도구</a></li>
         <li><a href="../about.html">소개</a></li>
         <li><a href="../contact.html">문의</a></li>
       </ul>
@@ -52,7 +53,8 @@
       <div class="article-meta">
         <span><strong>카테고리</strong> 생산성·자동화</span>
         <span><strong>발행</strong> 2026년 11월 25일</span>
-        <span><strong>분량</strong> 읽는 시간 약 7분</span>
+        <span><strong>최종 확인</strong> 2026년 12월 13일</span>
+        <span><strong>분량</strong> 읽는 시간 약 9분</span>
       </div>
     </div>
 
@@ -104,9 +106,36 @@
         <h2 id="s7">점검 체크리스트</h2>
         <ul class="checklist"><li>폴더 깊이가 3단계를 넘지 않는다</li><li>최상위 폴더가 5개 이하이다</li><li>파일 이름이 날짜로 시작한다</li><li>"최종", "진짜최종"이 들어간 파일이 없다</li><li>같은 파일이 두 곳에 복사되어 있지 않다</li><li>외부 공유 링크에 기간 제한이 있다</li><li>개인정보 파일의 접근 권한을 확인했다</li></ul>
         <p>분기에 한 번, 이 체크리스트로 30분 점검하면 드라이브가 다시 정리됩니다. 점검할 때는 <strong>최근 3개월간 열지 않은 파일</strong>을 기준으로 보세요. 그것들이 대부분의 중복을 만듭니다.</p>
-        <h2 id="s8">정리</h2>
+        <h2 id="s8">기존 드라이브를 3주에 정리하는 계획</h2>
+        <p>새 규칙을 정해도 기존 파일이 그대로면 일주일 만에 원래대로 돌아갑니다. 전부 정리하려 하지 말고, 자주 쓰는 폴더부터 3주에 나눠 손보세요.</p>
+        <div class="table-wrap"><table><thead><tr><th>주차</th><th>범위</th><th>하는 일</th><th>걸리는 시간</th></tr></thead><tbody><tr><td>1주</td><td>가장 자주 여는 폴더 1개</td><td>최근 3개월 파일 20개 이름 바꾸기, 하위 폴더를 한 단계로 올리기</td><td>60분</td></tr><tr><td>2주</td><td>같은 폴더</td><td>같은 파일 찾아 바로가기로 바꾸기, 빈 폴더 삭제</td><td>40분</td></tr><tr><td>3주</td><td>공유 폴더</td><td>외부 공유 링크 목록 확인, 기간 지난 링크 회수</td><td>30분</td></tr></tbody></table></div>
+        <p>이 순서가 중요한 이유는, 가장 자주 여는 폴더 하나만 정리해도 체감 효과가 생기기 때문입니다. 반대로 한 번에 모든 폴더를 정리하려 하면 3주째에 멈춥니다.</p>
+        <h2 id="s9">이름을 한 번에 바꾸는 방법</h2>
+        <p>파일이 많으면 하나씩 바꿀 수 없습니다. 드라이브 안에서 이름을 바꾸는 순서를 정해 두세요.</p>
+        <ul><li><strong>구글 드라이브</strong>: 파일 선택 → F2(또는 우클릭 → 이름 바꾸기). 여러 개를 선택하면 일괄 이름 바꾸기는 되지 않으므로, 폴더 단위로 묶어서 처리하는 편이 낫습니다.</li><li><strong>원드라이브·탐색기</strong>: 이름 바꾸기 대화상자는 일괄 변경을 지원합니다. 이름 일부를 선택해 바꾸면 날짜 접사만 교체할 수 있습니다.</li><li><strong>파워셸·터미널</strong>: 이름 규칙이 기계적일 때만 스크립트를 쓰세요. 실행 전에 파일 목록을 미리 출력해 확인하는 한 줄을 반드시 넣습니다.</li></ul>
+        <pre><code># 미리보기만 (이 명령은 아무것도 바꾸지 않습니다)
+Get-ChildItem *.docx | ForEach-Object { &quot;$($_.Name) -&gt; 2026-12-13_$($_.Name)&quot; }
+
+# 확인 후 실행
+Get-ChildItem *.docx | ForEach-Object { Rename-Item $_.FullName &quot;2026-12-13_$($_.Name)&quot; }</code></pre>
+        <p>일괄 변경은 되돌리기 어렵습니다. 실행 전에 폴더를 하나 복사해 두거나, 드라이브의 버전 기록으로 되돌리지 못하는지 확인하세요(구글 드라이브는 파일 단위로 복구할 수 있지만, 이름 변경 이력을 되돌리는 기능은 제한적입니다).</p>
+        <h2 id="s10">폴더링이 무너지는 이유</h2>
+        <p>규칙을 만들어도 몇 달이 지나면 다시 깊어집니다. 원인은 대개 셋입니다.</p>
+        <ol><li><strong>예외를 위해 만든 폴더</strong>: "이번 프로젝트만" 만든 폴더가 끝나도 남습니다. 종료 시 삭제하는 일을 잊은 것입니다.</li><li><strong>정리하는 사람이 바뀜</strong>: 새로 들어온 사람에게 구조를 설명해 주지 않으면 자기 방식으로 폴더를 만듭니다.</li><li><strong>보관과 진행을 섞음</strong>: 끝난 자료와 진행 중인 자료가 같은 폴더에 있으면 분류가 계속 흔들립니다.</li></ol>
+        <p>막는 방법은 하나입니다. <strong>프로젝트 종료 시 폴더 보관 절차</strong>를 규칙에 넣으세요. 프로젝트가 끝나면 ① 결과물만 남기고 ② 권한을 되돌리고 ③ 폴더 이름 뒤에 <code>_종료</code>를 붙입니다. 이 세 동작이 규칙에 있으면 드라이브는 늙지 않습니다.</p>
+        <h2 id="s11">자주 묻는 질문</h2>
+        <p><strong>폴더를 연도별로 나누면 작년 파일을 찾기 어렵지 않나요?</strong> 찾는 데는 폴더보다 검색이 낫습니다. 연도 폴더의 목적은 검색이 아니라 최근 자료를 상위에 두는 것입니다. 파일 형식을 넣으면 드라이브나 탐색기 검색이 충분히 찾아줍니다.</p>
+        <p><strong>파일 이름을 바꾸면 공유 링크가 깨지나요?</strong> 구글 드라이브 링크는 파일 ID 기반이라 이름을 바꾸어도 유지됩니다. 다만 시트이거나, 이름을 직접 임베드한 문서는 깨질 수 있습니다. 공유 중인 파일의 이름은 바꾸지 마세요.</p>
+        <p><strong>이름 규칙을 팀에 강요해야 하나요?</strong> 새로 만드는 파일에만 적용하세요. 기존 파일을 소급해서 바꾸면 링크와 참조가 깨져 불만이 생깁니다. 새 파일과 공유 폴더에만 규칙을 적용해도 반년이면 반은 바뀌었습니다.</p>
+        <p><strong>보관 기간이 있는 문서는 어떻게 표시하나요?</strong> 파일 이름 앞에 보관 기간을 넣지 마세요. 대신 보관 폴더에 두고, 폴더 설명에 '보관 기간 5년 — 2031-12-31 삭제 예정'처럼 한 줄 적어 두세요. 삭제 예정일이 글자로 남아 있으면 잊지 않습니다.</p>
+        <h2 id="s12">정리</h2>
         <p>폴더링의 목적은 분류가 아니라 <strong>검색</strong>입니다. 폴더는 얕게, 이름은 날짜 중심으로 기계적으로, 원본은 한 곳에, 권한은 폴더 단위로. 이 네 가지면 충분합니다.</p>
         <p>오늘 할 일은 하나입니다. 가장 자주 쓰는 폴더 하나를 골라, 이번 주에 만든 파일 다섯 개의 이름을 위 형식으로 바꿔 보세요. 다음 주에 그 폴더를 열었을 때 차이가 보입니다.</p>
+
+        <div class="author-box">
+          <p><strong>워크플로우 노트 편집부</strong> — 이 글은 문서 작성·데이터 정리·사이트 운영을 직접 하면서 확인한 절차만 정리합니다. 화면과 명령은 2026년 12월 기준으로 다시 확인했고, 그 이후 바뀐 내용은 글 아래에 날짜와 함께 남깁니다.</p>
+          <p class="author-links">편집 원칙과 검수 기준은 <a href="../about.html#editorial">소개 페이지의 편집 원칙</a>에서, 오류 제보와 정정 요청은 <a href="../contact.html">문의 페이지</a>에서 받습니다. 이 글에서 틀린 부분을 찾으셨다면 알려 주세요. 확인 후 본문을 고치고 확인 날짜를 갱신합니다.</p>
+        </div>
       </div>
 
       <aside class="toc" aria-label="목차">
@@ -119,7 +148,11 @@
 <li><a href="#s5">원칙 5: 보관은 옮기지 말고 규칙으로</a></li>
 <li><a href="#s6">이름 짓기 템플릿</a></li>
 <li><a href="#s7">점검 체크리스트</a></li>
-<li><a href="#s8">정리</a></li>
+<li><a href="#s8">기존 드라이브를 3주에 정리하는 계획</a></li>
+<li><a href="#s9">이름을 한 번에 바꾸는 방법</a></li>
+<li><a href="#s10">폴더링이 무너지는 이유</a></li>
+<li><a href="#s11">자주 묻는 질문</a></li>
+<li><a href="#s12">정리</a></li>
         </ol>
         <div class="toc-note">이 글은 실제로 사용해 본 절차와 판단 기준을 바탕으로 작성했습니다.</div>
       </aside>
@@ -130,7 +163,7 @@
     <div class="container">
       <h2>이어서 읽으면 좋은 글</h2>
       <div class="grid">
-                <article class="card"><span class="tag tool">생산성·자동화</span><h3><a href="prod-notion-database.html">노션 데이터베이스 설계 기본기: 속성·뷰·관계</a></h3><p>노션 DB 설계</p></article>
+                <article class="card"><span class="tag tool">생산성·자동화</span><h3><a href="prod-inbox-zero.html">인박스 제로를 지키는 이메일 필터링 루틴</a></h3><p>이메일 인박스 제로</p></article>
         <article class="card"><span class="tag tool">생산성·자동화</span><h3><a href="prod-weekly-review.html">주간 리뷰 30분: 한 주를 정리하는 체크리스트</a></h3><p>주간 리뷰 30분</p></article>
         <article class="card"><span class="tag tool">생산성·자동화</span><h3><a href="prod-browser-tabs.html">브라우저 탭과 북마크를 정리하는 규칙</a></h3><p>탭·북마크 정리</p></article>
       </div>

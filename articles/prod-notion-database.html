@@ -17,7 +17,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "노션 데이터베이스 설계 기본기: 속성·뷰·관계", "description": "노션 데이터베이스가 몇 달 만에 무너지지 않도록 속성과 뷰를 설계하는 순서. 레코드 단위 정하기부터 관계형 연결까지 실무 기준으로 정리했습니다.", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "inLanguage": "ko", "author": {"@type": "Organization", "name": "워크플로우 노트 편집부"}, "publisher": {"@type": "Organization", "name": "워크플로우 노트"}, "mainEntityOfPage": "https://tommy372354-spec.github.io/articles/prod-notion-database.html"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "노션 데이터베이스 설계 기본기: 속성·뷰·관계", "description": "노션 데이터베이스가 몇 달 만에 무너지지 않도록 속성과 뷰를 설계하는 순서. 레코드 단위 정하기부터 관계형 연결까지 실무 기준으로 정리했습니다.", "datePublished": "2026-11-05", "dateModified": "2026-12-13", "inLanguage": "ko", "author": {"@type": "Organization", "name": "워크플로우 노트 편집부"}, "publisher": {"@type": "Organization", "name": "워크플로우 노트"}, "mainEntityOfPage": "https://tommy372354-spec.github.io/articles/prod-notion-database.html"}
 </script>
 </head>
 <body>
@@ -36,6 +36,7 @@
         <li><a href="../category/ai.html">AI 활용</a></li>
         <li><a href="../category/productivity.html" aria-current="page">생산성·자동화</a></li>
         <li><a href="../category/web.html">웹·노코드</a></li>
+        <li><a href="../tools/index.html">도구</a></li>
         <li><a href="../about.html">소개</a></li>
         <li><a href="../contact.html">문의</a></li>
       </ul>
@@ -52,7 +53,8 @@
       <div class="article-meta">
         <span><strong>카테고리</strong> 생산성·자동화</span>
         <span><strong>발행</strong> 2026년 11월 5일</span>
-        <span><strong>분량</strong> 읽는 시간 약 9분</span>
+        <span><strong>최종 확인</strong> 2026년 12월 13일</span>
+        <span><strong>분량</strong> 읽는 시간 약 10분</span>
       </div>
     </div>
 
@@ -91,9 +93,31 @@
         <p>구조는 한 번 만들고 끝나지 않습니다. 분기마다 다음 세 가지를 확인합니다.</p>
         <ol><li><strong>채워지지 않는 속성</strong>: 3개월간 값이 거의 없는 속성은 삭제 대상입니다.</li><li><strong>중복 속성</strong>: 같은 의미의 속성이 두 개 있는지 확인합니다.</li><li><strong>사용하지 않는 뷰</strong>: 지난 한 달간 열지 않은 뷰는 지웁니다.</li></ol>
         <p>삭제 전에는 반드시 <strong>데이터베이스 전체를 복제</strong>해 두세요. 노션은 휴지통에서 복구할 수 있지만, 속성을 삭제하면 그 안의 값은 되돌리기 어렵습니다.</p>
-        <h2 id="s8">정리</h2>
+        <h2 id="s8">실제 속성 구성 예시: 할 일 DB</h2>
+        <p>말로만 설명하면 감이 오지 않으니, 가장 많이 만드는 '할 일' 데이터베이스를 예로 들어 보겠습니다. 속성은 여섯 개로 시작합니다.</p>
+        <div class="table-wrap"><table><thead><tr><th>속성 이름</th><th>타입</th><th>값·설정</th><th>쓰는 곳</th></tr></thead><tbody><tr><td>이름</td><td>제목</td><td>—</td><td>모든 뷰</td></tr><tr><td>상태</td><td>선택</td><td>시작 전 / 진행 중 / 검토 / 완료 / 보류</td><td>필터·보드 그룹</td></tr><tr><td>마감일</td><td>날짜</td><td>날짜 포함</td><td>캘린더·정렬</td></tr><tr><td>담당자</td><td>사람</td><td>1명 권장</td><td>보드 그룹</td></tr><tr><td>분류</td><td>다중 선택</td><td>기획 / 제작 / 운영 / 대외</td><td>필터</td></tr><tr><td>프로젝트</td><td>관계</td><td>프로젝트 DB와 연결</td><td>프로젝트 페이지</td></tr></tbody></table></div>
+        <p>여기에 꼭 필요한 것만 추가합니다. 예를 들어 마감일을 놓치지 않아야 한다면 수식을 하나 붙입니다.</p>
+        <pre><code>남은 일수: dateBetween(prop(&quot;마감일&quot;), today(), &quot;days&quot;)
+진행률: if(prop(&quot;상태&quot;) == &quot;완료&quot;, &quot;100%&quot;, if(prop(&quot;상태&quot;) == &quot;검토&quot;, &quot;80%&quot;, if(prop(&quot;상태&quot;) == &quot;진행 중&quot;, &quot;50%&quot;, &quot;0%&quot;)))</code></pre>
+        <p>수식은 색으로 표시하면 효과가 생깁니다. 남은 일수가 0보다 작으면 빨간색, 3일 이내면 주황색, 나머지는 기본 색으로요. 이렇게 하면 표를 열었을 때 손대야 할 일이 먼저 보입니다. <code>dateBetween</code>의 결과가 음수로 나오면 인자 두 개의 순서를 바꾸면 됩니다. 표에 마감일이 들어간 뒤 한 번만 확인하면 그 다음부터는 고칠 일이 없습니다.</p>
+        <div class="callout warn"><span class="callout-title">수식은 속성 이름에 의존합니다</span><p>수식 안의 <code>prop("마감일")</code>은 속성 이름을 그대로 참조합니다. 나중에 속성 이름을 바꾸면 수식이 끊깁니다. 이름을 바꿀 때는 수식이 있는지 먼저 확인하세요.</p></div>
+        <h2 id="s9">백업과 복구</h2>
+        <p>노션 데이터베이스는 편하지만, 실수로 속성을 지우면 값이 함께 사라집니다. 운영 중인 DB라면 다음 세 가지를 준비하세요.</p>
+        <ol><li><strong>월 1회 전체 복제</strong>: 데이터베이스 페이지를 복제해 이름 앞에 <code>백업_2026-12</code>을 붙입니다.</li><li><strong>CSV 내보내기</strong>: 노션은 DB를 CSV로 내보낼 수 있습니다. 복제본이 깨졌을 때 비교할 원자료가 됩니다.</li><li><strong>속성 삭제 전 확인</strong>: 삭제 전에 속성을 '숨김'으로 바꾸고 한 주 지켜보세요. 그동안 누구도 불편해하지 않았다면 삭제해도 됩니다.</li></ol>
+        <p>특히 두 번째가 유용합니다. 노션 안에서만 보면 구조가 맞는지 판단하기 어렵고, 스프레드시트로 열어 보면 빈 열과 중복 값이 눈에 보입니다.</p>
+        <h2 id="s10">자주 묻는 질문</h2>
+        <p><strong>관계형과 롤업은 언제 쓰나요?</strong> 관계는 '연결', 롤업은 '집계'입니다. 프로젝트에서 할 일을 모아 보려면 관계만 있으면 되고, 그 할 일의 마감일 중 가장 빠른 것을 보여 주고 싶을 때 롤업을 씁니다. 집계할 것이 없으면 롤업도 필요 없습니다.</p>
+        <p><strong>속성 이름을 한국어로 써도 되나요?</strong> 됩니다. 다만 수식에서 이름을 참조하므로, 팀에서 쓰는 표기를 먼저 정하고 바꾸지 않는 편이 좋습니다. '마감일'과 '마감 일'을 섞어 쓰면 수식이 끊깁니다.</p>
+        <p><strong>템플릿 버튼은 어떻게 쓰나요?</strong> 반복되는 레코드(예: 주간 회고)에 유용합니다. 다만 템플릿 안에 날짜를 고정해 두면 매번 과거 날짜가 들어옵니다. 템플릿에서는 날짜를 비워 두고 입력 시점에 채우세요.</p>
+        <p><strong>무료 요금제로도 운영할 수 있나요?</strong> 개인용 소규모 DB는 무료 요금제로 충분합니다. 다만 블록 수와 파일 업로드에 제한이 있고, 팀원이 늘면 유료로 전환해야 합니다. 제한에 부딪히는 시점이 오면 그때 구조를 다시 보세요.</p>
+        <h2 id="s11">정리</h2>
         <p>노션 데이터베이스 설계는 예쁜 표 만들기가 아니라 <strong>정보의 단위와 형식을 정하는 일</strong>입니다. 행의 의미를 정하고, 속성을 네 종류로 제한하고, 뷰를 질문으로 만들고, 관계는 마지막에 붙입니다.</p>
         <p>처음 만드는 데이터베이스라면 속성을 6개 이하로 시작하세요. 필요하면 나중에 늘릴 수 있지만, 처음부터 많은 속성은 아무도 채우지 않는 빈칸이 됩니다.</p>
+
+        <div class="author-box">
+          <p><strong>워크플로우 노트 편집부</strong> — 이 글은 문서 작성·데이터 정리·사이트 운영을 직접 하면서 확인한 절차만 정리합니다. 화면과 명령은 2026년 12월 기준으로 다시 확인했고, 그 이후 바뀐 내용은 글 아래에 날짜와 함께 남깁니다.</p>
+          <p class="author-links">편집 원칙과 검수 기준은 <a href="../about.html#editorial">소개 페이지의 편집 원칙</a>에서, 오류 제보와 정정 요청은 <a href="../contact.html">문의 페이지</a>에서 받습니다. 이 글에서 틀린 부분을 찾으셨다면 알려 주세요. 확인 후 본문을 고치고 확인 날짜를 갱신합니다.</p>
+        </div>
       </div>
 
       <aside class="toc" aria-label="목차">
@@ -106,7 +130,10 @@
 <li><a href="#s5">4단계: 관계형은 마지막에 붙인다</a></li>
 <li><a href="#s6">흔한 실수</a></li>
 <li><a href="#s7">운영: 3개월마다 하는 점검</a></li>
-<li><a href="#s8">정리</a></li>
+<li><a href="#s8">실제 속성 구성 예시: 할 일 DB</a></li>
+<li><a href="#s9">백업과 복구</a></li>
+<li><a href="#s10">자주 묻는 질문</a></li>
+<li><a href="#s11">정리</a></li>
         </ol>
         <div class="toc-note">이 글은 실제로 사용해 본 절차와 판단 기준을 바탕으로 작성했습니다.</div>
       </aside>
