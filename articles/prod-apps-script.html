@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구글 앱스 스크립트로 반복 업무 줄이기: 주간 보고·마감 알림 자동화 3가지 | 워크플로우 노트</title>
+<meta name="description" content="매주 같은 시트를 열어 메일을 쓰는 일을 코드 30줄로 바꾸는 방법. 시트를 표로 보내는 스크립트, 마감 임박 알림, 트리거 등록 코드와 무료 계정 한도, 자주 나는 오류를 정리했습니다.">
+<link rel="canonical" href="https://tommy372354-spec.github.io/articles/prod-apps-script.html">
+<meta name="google-adsense-account" content="ca-pub-1731677814641937">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1731677814641937" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="구글 앱스 스크립트로 반복 업무 줄이기: 주간 보고·마감 알림 자동화 3가지">
+<meta property="og:description" content="매주 같은 시트를 열어 메일을 쓰는 일을 코드 30줄로 바꾸는 방법. 시트를 표로 보내는 스크립트, 마감 임박 알림, 트리거 등록 코드와 무료 계정 한도, 자주 나는 오류를 정리했습니다.">
+<meta property="og:url" content="https://tommy372354-spec.github.io/articles/prod-apps-script.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-14">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "구글 앱스 스크립트로 반복 업무 줄이기: 주간 보고·마감 알림 자동화 3가지", "description": "매주 같은 시트를 열어 메일을 쓰는 일을 코드 30줄로 바꾸는 방법. 시트를 표로 보내는 스크립트, 마감 임박 알림, 트리거 등록 코드와 무료 계정 한도, 자주 나는 오류를 정리했습니다.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "ko", "author": {"@type": "Organization", "name": "워크플로우 노트 편집부"}, "publisher": {"@type": "Organization", "name": "워크플로우 노트"}, "mainEntityOfPage": "https://tommy372354-spec.github.io/articles/prod-apps-script.html"}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <span><span class="brand-name">워크플로우 노트</span><span class="brand-sub">IT·AI 실전 활용 가이드</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">메뉴</button>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="../index.html">홈</a></li>
+        <li><a href="../category/ai.html">AI 활용</a></li>
+        <li><a href="../category/productivity.html" aria-current="page">생산성·자동화</a></li>
+        <li><a href="../category/web.html">웹·노코드</a></li>
+        <li><a href="../tools/index.html">도구</a></li>
+        <li><a href="../about.html">소개</a></li>
+        <li><a href="../contact.html">문의</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="container">
+    <div class="article-head">
+      <nav class="breadcrumb" aria-label="위치"><a href="../index.html">홈</a> <span aria-hidden="true">›</span> <a href="../category/productivity.html">생산성·자동화</a> <span aria-hidden="true">›</span> <span>앱스 스크립트 자동화</span></nav>
+      <h1>구글 앱스 스크립트로 반복 업무 줄이기: 주간 보고·마감 알림 자동화 3가지</h1>
+      <p class="dek">반복 업무 자동화는 도구를 새로 사는 일이 아닙니다. 이미 쓰는 스프레드시트에 스크립트 한 장을 붙이는 것으로 대부분 끝납니다.</p>
+      <div class="article-meta">
+        <span><strong>카테고리</strong> 생산성·자동화</span>
+        <span><strong>발행</strong> 2026년 12월 14일</span>
+        <span><strong>최종 확인</strong> 2026년 12월 14일</span>
+        <span><strong>분량</strong> 읽는 시간 약 12분</span>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="prose">
+        <p>매주 월요일 아침에 하는 일이 있습니다. 시트를 열고, 이번 주 진행 상황을 복사하고, 메일 본문에 붙이고, 제목을 오늘 날짜로 고치고, 보냅니다. 10분이면 끝나는 일이지만, 1년이면 8시간이 넘습니다. 무엇보다 바쁜 주에는 빠뜨립니다.</p>
+        <p>이런 일은 자동화 도구를 새로 배워서 해결하는 게 아닙니다. 이미 쓰는 구글 스프레드시트 안에 스크립트를 하나 붙이면 됩니다. Apps Script(앱스 스크립트)는 구글 계정에 기본으로 들어 있는 자동화 도구이고, 스프레드시트·Gmail·캘린더·드라이브를 코드로 다룰 수 있습니다. 추가 비용도, 별도 설치도 없습니다.</p>
+        <p>이 글은 실제로 돌아가는 스크립트 세 개를 그대로 제공합니다. ① 시트 범위를 표로 만들어 주간 보고 메일 보내기 ② 마감이 임박한 행만 골라 알림 보내기 ③ 정해진 요일·시간에 자동 실행되게 트리거 걸기. 복사해서 시트 ID만 바꾸면 오늘 바로 쓸 수 있습니다.</p>
+        <h2 id="s1">어떤 반복 업무를 자동화할까</h2>
+        <p>자동화는 아무 일에나 붙이면 오히려 손이 갑니다. 먼저 후보를 고르세요. 기준은 세 가지입니다.</p>
+        <ul><li><strong>규칙이 말로 설명되는가</strong>: "마감 3일 전에 담당자에게 알린다"처럼 조건이 문장으로 정해지면 자동화할 수 있습니다.</li><li><strong>입력이 한 곳에 모이는가</strong>: 데이터가 시트, 폼, 캘린더처럼 정해진 곳에 쌓이면 쉽습니다. 여러 사람의 메모와 구두 보고를 모아야 한다면 먼저 입력 형식을 정해야 합니다.</li><li><strong>틀렸을 때 되돌릴 수 있는가</strong>: 메일 발송은 되돌릴 수 없으니 처음에는 본인에게만 보내고 확인합니다.</li></ul>
+        <p>이 세 조건을 만족하는 대표적인 업무가 주간 보고 취합, 마감·기념일 알림, 정기 집계, 폼 응답 정리입니다. 반대로 판단이 많이 들어가는 일(평가, 협상, 기획)은 자동화보다 템플릿이 낫습니다.</p>
+        <h2 id="s2">Apps Script가 맞는 경우, 아닌 경우</h2>
+        <p>자동화 도구는 여러 가지입니다. 무엇을 고를지는 "데이터가 어디에 있는가"로 거의 결정됩니다.</p>
+        <div class="table-wrap"><table><thead><tr><th>상황</th><th>추천 도구</th><th>이유</th></tr></thead><tbody><tr><td>구글 시트·폼·Gmail 안에서 끝나는 일</td><td>Apps Script</td><td>추가 계정·비용 없이 바로 붙는다</td></tr><tr><td>여러 서비스 사이를 잇는 일(예: 폼 → 슬랙 → 노션)</td><td>Zapier, Make 같은 연결 도구</td><td>화면에서 클릭으로 연결, 코드 불필요</td></tr><tr><td>정해진 시간에 서버에서 도는 무거운 작업</td><td>클라우드 러너(예: GitHub Actions)</td><td>실행 시간 제한이 넉넉하다</td></tr><tr><td>한 달에 한두 번 하는 일</td><td>손으로 처리</td><td>자동화 유지보수가 더 비싸다</td></tr></tbody></table></div>
+        <p>Apps Script의 강점은 <strong>구글 안에서 시작과 끝이 나는 일</strong>에 압도적입니다. 약점도 분명합니다. 스크립트 한 번 실행에 6분 제한이 있고, 계정 유형에 따라 하루 메일 발송량과 실행 시간에 한도가 있습니다. 긴 작업이나 대량 발송에는 맞지 않습니다.</p>
+        <div class="callout"><span class="callout-title">판단 기준 한 줄</span><p>"이 일이 시트 하나를 읽어서 메일 한 통 보내는 것으로 끝나는가?" 답이 예라면 Apps Script입니다.</p></div>
+        <h2 id="s3">시작 전 5분 준비</h2>
+        <ol><li>자동화할 스프레드시트를 엽니다. 새로 만들었다면 헤더를 넣고 데이터 2~3행을 채워 둡니다. 빈 시트로는 결과를 확인할 수 없습니다.</li><li>주소창에서 시트 ID를 복사합니다. <code>docs.google.com/spreadsheets/d/</code>와 <code>/edit</code> 사이의 긴 문자열입니다.</li><li>메뉴에서 <strong>확장 프로그램 → Apps Script</strong>를 엽니다. 새 프로젝트가 열리고 <code>Code.gs</code> 파일이 생깁니다.</li><li>프로젝트 왼쪽 톱니바퀴(프로젝트 설정)에서 <strong>시간대</strong>가 <code>Asia/Seoul</code>인지 확인합니다. 이 값을 놓치면 날짜가 하루 밀립니다.</li><li>코드를 붙여 넣고 저장(Ctrl+S)한 뒤, 함수를 한 번 직접 실행해 권한을 승인합니다. 이 승인은 처음 한 번만 하면 됩니다.</li></ol>
+        <p>시트 헤더는 아래 형태를 권합니다. 스크립트가 헤더 이름으로 열을 찾기 때문에, 열 순서를 바꿔도 코드가 깨지지 않습니다.</p>
+        <pre><code>업무 | 담당 | 마감일 | 상태 | 완료
+견적서 정리 | 김OO | 2026-12-17 | 진행 | 
+계약서 검토 | 이OO | 2026-12-19 | 대기 | </code></pre>
+        <h2 id="s4">예제 1: 시트를 표로 만들어 주간 보고 메일 보내기</h2>
+        <p>가장 자주 쓰는 형태입니다. 시트의 일정 범위를 읽어 HTML 표로 만들고, 제목에 오늘 날짜를 붙여 보냅니다.</p>
+        <pre><code>// 주간 보고 메일: 시트 범위를 표로 만들어 보낸다
+const SHEET_ID = &#x27;여기에_시트_ID&#x27;;
+const SHEET_NAME = &#x27;주간보고&#x27;;
+const TO = &#x27;me@example.com&#x27;;   // 처음에는 본인 주소로
+
+function sendWeeklyReport() {
+  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_NAME);
+  // 화면에 보이는 값을 그대로: 날짜 서식이 유지된다
+  const values = sheet.getRange(&#x27;A1:E30&#x27;).getDisplayValues()
+    .filter(row =&gt; row.join(&#x27;&#x27;).trim() !== &#x27;&#x27;);
+
+  const header = values[0];
+  const rows = values.slice(1);
+
+  let html = &#x27;&lt;h2 style=&quot;font-size:18px&quot;&gt;주간 진행 현황&lt;/h2&gt;&#x27;;
+  html += &#x27;&lt;table border=&quot;1&quot; cellspacing=&quot;0&quot; cellpadding=&quot;6&quot; style=&quot;border-collapse:collapse;font-size:14px&quot;&gt;&#x27;;
+  html += &#x27;&lt;tr&gt;&#x27; + header.map(h =&gt; &#x27;&lt;th align=&quot;left&quot;&gt;&#x27; + h + &#x27;&lt;/th&gt;&#x27;).join(&#x27;&#x27;) + &#x27;&lt;/tr&gt;&#x27;;
+  rows.forEach(row =&gt; {
+    html += &#x27;&lt;tr&gt;&#x27; + row.map(c =&gt; &#x27;&lt;td&gt;&#x27; + c + &#x27;&lt;/td&gt;&#x27;).join(&#x27;&#x27;) + &#x27;&lt;/tr&gt;&#x27;;
+  });
+  html += &#x27;&lt;/table&gt;&#x27;;
+
+  const today = Utilities.formatDate(new Date(), &#x27;Asia/Seoul&#x27;, &#x27;yyyy-MM-dd&#x27;);
+  GmailApp.sendEmail(TO, &#x27;[주간보고] &#x27; + today, &#x27;HTML을 볼 수 있는 환경에서 확인해 주세요.&#x27;, {
+    htmlBody: html,
+    name: &#x27;업무 자동화&#x27;
+  });
+}</code></pre>
+        <p>코드에서 눈여겨볼 부분은 세 곳입니다.</p>
+        <ul><li><strong><code>getDisplayValues()</code></strong>: 셀에 표시된 문자열을 그대로 가져옵니다. <code>getValues()</code>를 쓰면 날짜가 긴 숫자로, 수식이 계산값으로 바뀌어 표가 지저분해집니다.</li><li><strong><code>A1:E30</code> 고정 범위</strong>: 행이 늘어날 수 있다면 <code>sheet.getDataRange()</code>로 바꾸세요. 다만 시트 끝에 메모나 합계가 있으면 함께 딸려 옵니다.</li><li><strong><code>TO</code>를 본인 주소로</strong>: 처음 3회는 본인에게만 보내고 표 모양을 확인합니다. 확인이 끝나면 팀 주소로 바꿉니다.</li></ul>
+        <p>메일 제목 규칙을 정해 두면 나중에 검색이 쉽습니다. <code>[주간보고] 2026-12-14</code>처럼 대괄호 태그와 ISO 날짜를 쓰면, 메일함에서 한 번에 모아 볼 수 있습니다.</p>
+        <h2 id="s5">예제 2: 마감이 임박한 행만 골라 알림 보내기</h2>
+        <p>전체 표를 보내는 대신, 조건에 맞는 행만 뽑아 짧게 알리는 방식입니다. 매일 아침 돌리면 "오늘 뭘 먼저 해야 하나"를 시트를 열지 않고 알 수 있습니다.</p>
+        <pre><code>const DEADLINE_SHEET = &#x27;일정&#x27;;
+const OWNER = &#x27;me@example.com&#x27;;
+const AHEAD_DAYS = 3;
+
+function notifyUpcomingDeadlines() {
+  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(DEADLINE_SHEET);
+  const data = sheet.getDataRange().getDisplayValues();
+  const header = data[0];
+  const rows = data.slice(1);
+
+  const iTask = header.indexOf(&#x27;업무&#x27;);
+  const iOwner = header.indexOf(&#x27;담당&#x27;);
+  const iDue = header.indexOf(&#x27;마감일&#x27;);
+  const iDone = header.indexOf(&#x27;완료&#x27;);
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const limit = new Date(today);
+  limit.setDate(limit.getDate() + AHEAD_DAYS);
+
+  const lines = [];
+  rows.forEach(row =&gt; {
+    if (!row[iTask] || row[iDone] === &#x27;Y&#x27;) return;
+    const due = new Date(String(row[iDue]).replace(/\./g, &#x27;-&#x27;));
+    if (isNaN(due)) return;                       // 날짜가 아니면 건너뛴다
+    if (due &gt;= today &amp;&amp; due &lt;= limit) {
+      const left = Math.round((due - today) / 86400000);
+      lines.push(&#x27;· &#x27; + row[iTask] + &#x27; — &#x27; + row[iOwner] +
+                 &#x27; / &#x27; + row[iDue] + &#x27; (D-&#x27; + left + &#x27;)&#x27;);
+    }
+  });
+
+  if (lines.length === 0) return;                 // 알릴 게 없으면 조용히 끝낸다
+
+  GmailApp.sendEmail(OWNER, &#x27;[마감 알림] &#x27; + AHEAD_DAYS + &#x27;일 안에 &#x27; + lines.length + &#x27;건&#x27;,
+    lines.join(&#x27;\n&#x27;));
+}</code></pre>
+        <p>포인트는 <strong>알릴 것이 없으면 아무것도 보내지 않는 것</strong>입니다. "오늘 마감 없음" 메일이 매일 오면 사람이 곧 무시하게 됩니다. 조건에 맞는 행이 0건일 때 조용히 끝나도록 <code>return</code>을 넣었습니다.</p>
+        <p><code>header.indexOf('업무')</code>로 열을 찾는 방식도 중요합니다. 열 번호를 <code>row[2]</code>처럼 고정하면, 누군가 열을 하나 끼워 넣는 순간 알림이 엉뚱한 값을 가리킵니다. 헤더 이름으로 찾으면 열 순서가 바뀌어도 견딥니다. 헤더 글자가 정확히 일치해야 하므로, 띄어쓰기와 오타를 확인하세요.</p>
+        <h2 id="s6">예제 3: 정해진 요일·시간에 자동 실행되게 만들기</h2>
+        <p>스크립트는 그냥 저장해 두면 실행되지 않습니다. 트리거를 걸어야 시간이 되면 알아서 돕니다. 화면에서 클릭으로 걸 수도 있지만, 코드로 걸면 설정이 남아 나중에 같은 환경을 다시 만들 때 편합니다.</p>
+        <pre><code>function installTriggers() {
+  // 중복 방지: 같은 함수에 이미 걸린 트리거를 먼저 지운다
+  ScriptApp.getProjectTriggers().forEach(t =&gt; {
+    const name = t.getHandlerFunction();
+    if (name === &#x27;sendWeeklyReport&#x27; || name === &#x27;notifyUpcomingDeadlines&#x27;) {
+      ScriptApp.deleteTrigger(t);
+    }
+  });
+
+  // 매주 월요일 오전 9시대
+  ScriptApp.newTrigger(&#x27;sendWeeklyReport&#x27;)
+    .timeBased()
+    .onWeekDay(ScriptApp.WeekDay.MONDAY)
+    .atHour(9)
+    .inTimezone(&#x27;Asia/Seoul&#x27;)
+    .create();
+
+  // 매일 오전 8시대
+  ScriptApp.newTrigger(&#x27;notifyUpcomingDeadlines&#x27;)
+    .timeBased()
+    .everyDays(1)
+    .atHour(8)
+    .inTimezone(&#x27;Asia/Seoul&#x27;)
+    .create();
+}</code></pre>
+        <p><code>installTriggers</code>를 한 번 실행하면 트리거 두 개가 등록됩니다. 앱스 스크립트 편집기의 왼쪽 시계 아이콘(트리거)에서 목록을 확인할 수 있습니다.</p>
+        <div class="callout warn"><span class="callout-title">시각은 '몇 시대'입니다</span><p><code>atHour(9)</code>는 9시 00분 정각이 아니라 <strong>9시에서 10시 사이 어딘가</strong>를 뜻합니다. 분 단위로 정확해야 하는 일에는 맞지 않습니다. 그리고 트리거는 정해진 시각에 시스템이 밀려 있으면 몇 분 늦게 실행될 수 있습니다. 마감 안내처럼 하루 단위면 충분하지만, 특정 분에 정확히 돌아야 하는 작업은 다른 방법을 써야 합니다.</p></div>
+        <p>트리거를 걸 때 자주 하는 실수가 중복 등록입니다. 같은 함수에 트리거가 두 개 걸리면 메일이 두 번 갑니다. 위 코드가 시작 부분에서 기존 트리거를 지우는 이유입니다. 설정을 바꿀 때마다 <code>installTriggers</code>를 다시 실행하면 항상 한 벌만 남습니다.</p>
+        <h2 id="s7">무료 계정과 회사 계정의 한도</h2>
+        <p>Apps Script는 무료지만 무제한은 아닙니다. 자동화를 설계하기 전에 한도를 알아야 "왜 안 보내지"를 헤맬 일이 없습니다. 2026년 12월 공식 할당량 문서 기준입니다.</p>
+        <div class="table-wrap"><table><thead><tr><th>항목</th><th>무료(gmail.com) 계정</th><th>Google Workspace 계정</th></tr></thead><tbody><tr><td>메일 수신자 수(하루)</td><td>100명</td><td>1,500명</td></tr><tr><td>트리거 총 실행 시간(하루)</td><td>90분</td><td>6시간</td></tr><tr><td>스크립트 1회 실행 시간</td><td>6분</td><td>6분</td></tr><tr><td>스크립트당 트리거 수</td><td>20개</td><td>20개</td></tr><tr><td>스크립트 프로젝트 생성(하루)</td><td>50개</td><td>50개</td></tr></tbody></table></div>
+        <p>개인 계정에서 사내 메일 300명에게 보내는 자동화는 첫날부터 실패합니다. 수신자가 많은 발송은 메일 서비스나 메일 병합 도구를 쓰고, Apps Script는 소수에게 보내는 알림용으로 두는 편이 안전합니다.</p>
+        <p>남은 발송 가능 인원은 코드로 확인할 수 있습니다. 대량 발송 전에 이 값을 로그로 찍어 두면 사고를 막습니다.</p>
+        <pre><code>function checkQuota() {
+  Logger.log(&#x27;남은 메일 수신자 수: &#x27; + MailApp.getRemainingDailyQuota());
+}</code></pre>
+        <div class="callout tip"><span class="callout-title">한도의 80%에서 멈추게 하세요</span><p>발송 한도에 딱 맞춰 설계하면, 명단이 한 명 늘어나는 날 전체가 실패합니다. 코드 앞부분에서 남은 수량을 확인하고, 모자라면 발송을 건너뛰고 본인에게만 경고를 보내도록 여유를 두세요.</p></div>
+        <h2 id="s8">권한과 보안</h2>
+        <p>스크립트를 처음 실행하면 "이 프로젝트가 귀하의 데이터에 접근하도록 허용하시겠습니까"라는 화면이 나옵니다. 여기서 승인한 범위가 곧 이 스크립트가 할 수 있는 일입니다.</p>
+        <ul><li><strong>최소 권한으로 시작하세요</strong>: Gmail과 시트만 쓰면 그 범위만 요청됩니다. 드라이브 전체 접근 권한을 요구하는 스크립트는 왜 필요한지 먼저 확인하세요.</li><li><strong>시트 ID와 주소를 코드에 박아 두는 것</strong>: 개인 프로젝트에서는 실용적입니다. 다만 시트를 다른 사람과 공유하거나 코드를 복사해 줄 때는 주소를 지우세요.</li><li><strong>스크립트 공유 범위</strong>: 편집자로 공유하면 상대도 코드와 트리거를 바꿀 수 있습니다. 읽기 전용으로 쓰려면 시트만 공유하고 스크립트는 공유하지 않는 편이 안전합니다.</li><li><strong>민감 정보가 든 시트</strong>: 주민등록번호, 계좌, 고객 연락처가 있는 시트는 자동 메일 발송 대상으로 삼지 마세요. 표 그대로 붙여 보내면 받는 사람 전원이 전체 데이터를 보게 됩니다. 필요한 열만 골라 보내는 것이 원칙입니다.</li></ul>
+        <h2 id="s9">유지보수 체크리스트</h2>
+        <p>자동화는 만들 때보다 방치할 때 조용히 망가집니다. 한 달에 10분이면 충분합니다.</p>
+        <ul class="checklist"><li>트리거 목록에 의도한 것만 있고, 같은 함수가 두 번 걸려 있지 않다</li><li>실행 기록(Executions)에 실패가 없는지 확인했다</li><li>시트 헤더 이름을 바꾸지 않았다(바꿨다면 코드의 <code>indexOf</code> 값도 함께 수정)</li><li>마감일 형식이 섞이지 않았다(2026-12-17 / 2026.12.17 혼용 주의)</li><li>수신자 명단이 최신이고, 퇴사자 주소가 남아 있지 않다</li><li>남은 발송 한도가 이번 주 사용량보다 넉넉하다</li><li>메일 제목 규칙이 유지되고 있다</li></ul>
+        <h2 id="s10">자주 나는 오류</h2>
+        <div class="table-wrap"><table><thead><tr><th>증상</th><th>흔한 원인</th><th>확인할 것</th></tr></thead><tbody><tr><td>Exceeded maximum execution time</td><td>범위가 너무 크거나 반복문 안에서 API를 호출</td><td><code>getValues()</code>로 한 번에 읽기, 6분 안에 끝나는지</td></tr><tr><td>Authorization required</td><td>권한 승인 전</td><td>편집기에서 함수를 직접 1회 실행해 승인</td></tr><tr><td>메일이 오지 않음</td><td>트리거 미설치 또는 실행 실패</td><td>트리거 목록, 실행 기록의 실패 사유</td></tr><tr><td>날짜가 하루 밀림</td><td>프로젝트 시간대 불일치</td><td>프로젝트 설정 시간대, <code>inTimezone()</code></td></tr><tr><td>같은 메일이 두 번 옴</td><td>트리거 중복 등록</td><td><code>getProjectTriggers()</code> 목록</td></tr><tr><td>표의 날짜가 숫자로 나옴</td><td><code>getValues()</code> 사용</td><td><code>getDisplayValues()</code>로 변경</td></tr><tr><td>Service invoked too many times</td><td>하루 할당량 초과</td><td>할당량 문서, <code>getRemainingDailyQuota()</code></td></tr><tr><td>갑자기 멈춤</td><td>시트 이름·헤더 변경</td><td><code>getSheetByName</code> 이름, 헤더 글자</td></tr></tbody></table></div>
+        <p>대부분은 첫 두 줄에서 끝납니다. 트리거가 걸려 있는지, 실행 기록에 실패가 있는지부터 보세요.</p>
+        <h2 id="s11">자주 묻는 질문</h2>
+        <p><strong>코딩을 거의 모르는데 쓸 수 있나요?</strong> 이 글의 코드는 상수 세 줄(시트 ID, 시트 이름, 받는 주소)만 바꾸면 돌아갑니다. 다만 오류가 났을 때 실행 기록을 읽을 수 있어야 하므로, "무엇이 실패했는지 확인하는 습관"이 코딩 지식보다 중요합니다.</p>
+        <p><strong>정말 무료인가요?</strong> 개인 구글 계정에서는 무료입니다. 회사 Workspace 계정도 별도 과금 없이 포함되어 있고, 대신 위 표의 한도가 적용됩니다. 유료 결제는 없지만, 한도를 넘으면 그날은 실행되지 않습니다.</p>
+        <p><strong>회사 계정에서 스크립트를 못 쓰게 막혀 있습니다.</strong> 관리자가 Apps Script를 차단한 경우가 많습니다. 이때는 관리자에게 요청하거나, 시트 자체 기능(조건부 서식, 알림 규칙)과 캘린더 알림으로 대체하세요. 무리하게 우회하지 않는 편이 좋습니다.</p>
+        <p><strong>메일 대신 슬랙으로 보낼 수 있나요?</strong> 됩니다. 슬랙의 웹훅 주소를 발급받아 <code>UrlFetchApp.fetch()</code>로 POST 하면 됩니다. 팀이 슬랙을 쓴다면 메일보다 읽는 비율이 높습니다.</p>
+        <p><strong>스크립트를 다른 사람에게 넘겨줄 수 있나요?</strong> 코드를 복사해 주면 됩니다. 다만 트리거는 복사되지 않으므로 받는 사람이 <code>installTriggers</code>를 한 번 실행해야 합니다. 넘길 때는 시트 ID와 개인 주소를 지우고, README에 실행 순서를 적어 주세요.</p>
+        <p><strong>자동화가 잘 돌다가 갑자기 멈췄습니다.</strong> 순서대로 확인하세요. ① 트리거 목록에 항목이 있는지 ② 실행 기록의 마지막 실패 사유 ③ 시트 이름·헤더 변경 여부 ④ 할당량. 이 넷으로 대부분 원인이 나옵니다.</p>
+        <p><strong>엑셀 파일에서도 되나요?</strong> 엑셀 파일(.xlsx)을 구글 시트로 변환하면 됩니다. 구글 드라이브에 올리고 "Google 스프레드시트로 열기"를 고르면 같은 방식으로 쓸 수 있습니다.</p>
+        <h2 id="s12">정리</h2>
+        <p>반복 업무 자동화의 시작은 거창하지 않습니다. 시트 하나, 스크립트 한 장, 트리거 하나입니다. 이 글의 코드 세 개로 주간 보고와 마감 알림이 사람 손을 떠납니다.</p>
+        <p>오늘 할 일은 하나입니다. 지금 쓰는 시트를 열어 <strong>확장 프로그램 → Apps Script</strong>를 눌러 보세요. 그리고 예제 1의 코드를 붙여 넣고 받는 주소만 본인으로 바꿔 한 번 실행해 보세요. 표가 담긴 메일 한 통이 도착하면, 그다음은 트리거를 거는 일만 남습니다.</p>
+
+        <div class="author-box">
+          <p><strong>워크플로우 노트 편집부</strong> — 이 글은 문서 작성·데이터 정리·사이트 운영을 직접 하면서 확인한 절차만 정리합니다. 화면과 명령은 2026년 12월 기준으로 다시 확인했고, 그 이후 바뀐 내용은 글 아래에 날짜와 함께 남깁니다.</p>
+          <p class="author-links">편집 원칙과 검수 기준은 <a href="../about.html#editorial">소개 페이지의 편집 원칙</a>에서, 오류 제보와 정정 요청은 <a href="../contact.html">문의 페이지</a>에서 받습니다. 이 글에서 틀린 부분을 찾으셨다면 알려 주세요. 확인 후 본문을 고치고 확인 날짜를 갱신합니다.</p>
+        </div>
+      </div>
+
+      <aside class="toc" aria-label="목차">
+        <h2>목차</h2>
+        <ol>
+          <li><a href="#s1">어떤 반복 업무를 자동화할까</a></li>
+<li><a href="#s2">Apps Script가 맞는 경우, 아닌 경우</a></li>
+<li><a href="#s3">시작 전 5분 준비</a></li>
+<li><a href="#s4">예제 1: 시트를 표로 만들어 주간 보고 메일 보내기</a></li>
+<li><a href="#s5">예제 2: 마감이 임박한 행만 골라 알림 보내기</a></li>
+<li><a href="#s6">예제 3: 정해진 요일·시간에 자동 실행되게 만들기</a></li>
+<li><a href="#s7">무료 계정과 회사 계정의 한도</a></li>
+<li><a href="#s8">권한과 보안</a></li>
+<li><a href="#s9">유지보수 체크리스트</a></li>
+<li><a href="#s10">자주 나는 오류</a></li>
+<li><a href="#s11">자주 묻는 질문</a></li>
+<li><a href="#s12">정리</a></li>
+        </ol>
+        <div class="toc-note">이 글은 실제로 사용해 본 절차와 판단 기준을 바탕으로 작성했습니다.</div>
+      </aside>
+    </div>
+  </article>
+
+  <section class="related">
+    <div class="container">
+      <h2>이어서 읽으면 좋은 글</h2>
+      <div class="grid">
+                <article class="card"><span class="tag tool">생산성·자동화</span><h3><a href="prod-weekly-review.html">주간 리뷰 30분: 한 주를 정리하는 체크리스트</a></h3><p>주간 리뷰 30분</p></article>
+        <article class="card"><span class="tag web">웹·노코드</span><h3><a href="web-actions-deploy.html">GitHub Actions로 정적 사이트 배포·점검 자동화하기</a></h3><p>Actions 배포 자동화</p></article>
+        <article class="card"><span class="tag">AI 활용</span><h3><a href="ai-doc-template.html">반복되는 문서 초안을 템플릿으로 바꾸는 법</a></h3><p>문서 템플릿화</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">W</span>
+          <span><span class="brand-name">워크플로우 노트</span><span class="brand-sub">IT·AI 실전 활용 가이드</span></span>
+        </a>
+        <p>일과 공부에 바로 쓰는 IT·AI 활용법을 정리합니다. 도구 소개보다 재현 가능한 절차와 판단 기준에 집중합니다.</p>
+      </div>
+      <nav class="footer-links" aria-label="사이트 정보">
+        <a href="../tools/index.html">도구</a>
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+        <a href="../contact.html">문의하기</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 워크플로우 노트. All rights reserved.</span>
+      <span>이 사이트는 Google AdSense 광고를 통해 운영됩니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
