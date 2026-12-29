@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회의록 템플릿 빌더 — 워크플로우 노트</title>
+<meta name="description" content="회의명·참석자·결정사항·할 일을 입력하면 한 줄 요약, 결정사항, 할 일 표, 미해결 쟁점이 담긴 회의록 마크다운을 만들어 복사할 수 있는 무료 도구입니다. 이름은 역할명으로 바꿔 입력하세요.">
+<link rel="canonical" href="https://tommy372354-spec.github.io/tools/meeting-notes-builder.html">
+<meta name="google-adsense-account" content="ca-pub-1731677814641937">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1731677814641937" crossorigin="anonymous"></script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PHFL5FTB9H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PHFL5FTB9H');
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="회의록 템플릿 빌더 — 워크플로우 노트">
+<meta property="og:description" content="결정사항과 할 일을 빠뜨리지 않는 회의록 마크다운을 3분 만에 만듭니다. 회의록 자동화 글의 구조 그대로.">
+<meta property="og:url" content="https://tommy372354-spec.github.io/tools/meeting-notes-builder.html">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261229">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"회의록 템플릿 빌더","url":"https://tommy372354-spec.github.io/tools/meeting-notes-builder.html","applicationCategory":"UtilitiesApplication","operatingSystem":"웹 브라우저","inLanguage":"ko","description":"결정사항·할 일 표·미해결 쟁점이 담긴 회의록 마크다운을 만드는 무료 도구","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <span><span class="brand-name">워크플로우 노트</span><span class="brand-sub">IT·AI 실전 활용 가이드</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">메뉴</button>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="../index.html">홈</a></li>
+        <li><a href="../category/ai.html" aria-current="page">AI 활용</a></li>
+        <li><a href="../category/productivity.html">생산성·자동화</a></li>
+        <li><a href="../category/web.html">웹·노코드</a></li>
+        <li><a href="index.html">도구</a></li>
+        <li><a href="../about.html">소개</a></li>
+        <li><a href="../contact.html">문의</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="container">
+      <div class="breadcrumb"><a href="../index.html">홈</a> <span aria-hidden="true">›</span> <a href="index.html">도구</a> <span aria-hidden="true">›</span> <span>회의록 템플릿 빌더</span></div>
+      <h1>회의록 템플릿 빌더</h1>
+      <p>회의가 끝난 직후 <strong>한 줄 요약 · 결정사항 · 할 일 표 · 미해결 쟁점</strong> 순서로 회의록을 만들고, 그대로 복사해 쓸 수 있습니다. <a href="../articles/ai-meeting-notes.html">회의록 자동화 글</a>의 구조를 그대로 따랐습니다. 이름은 <code>[참석자1]</code>처럼 역할명으로 바꿔 입력하면 AI 요약에 바로 넣어도 안전합니다.</p>
+    </div>
+  </section>
+
+  <section class="tool-wrap">
+    <div class="container">
+      <div class="tool-grid">
+        <div class="tool-panel">
+          <h2>1. 회의 정보 입력</h2>
+          <p class="hint">프리셋을 누르면 예시가 채워집니다. 그 위에 실제 내용을 덮어쓰세요.</p>
+
+          <div class="preset-row" role="group" aria-label="프리셋">
+            <button type="button" class="btn-sm" data-preset="decision">의사결정 회의 예시</button>
+            <button type="button" class="btn-sm" data-preset="weekly">주간 공유회 예시</button>
+            <button type="button" class="btn-sm" data-preset="clear">비우기</button>
+          </div>
+
+          <div class="field">
+            <label for="m-title">회의명 <span class="sub">— 한 줄로</span></label>
+            <input type="text" id="m-title" placeholder="예: 주간 기획 회의">
+          </div>
+          <div class="field">
+            <label for="m-when">일시 <span class="sub">— 날짜와 시간</span></label>
+            <input type="text" id="m-when" placeholder="예: 2026-12-30 10:00~10:40">
+          </div>
+          <div class="field">
+            <label for="m-who">참석자 <span class="sub">— 역할명 권장</span></label>
+            <input type="text" id="m-who" placeholder="예: [진행자], [기획1], [개발1], [디자인1]">
+          </div>
+          <div class="field">
+            <label for="m-goal">회의 목적 <span class="sub">— 선택</span></label>
+            <textarea id="m-goal" placeholder="예: 1월 캠페인 일정 확정 및 담당자 배정"></textarea>
+          </div>
+          <div class="field">
+            <label for="m-decisions">결정사항 <span class="sub">— 한 줄에 하나씩</span></label>
+            <textarea id="m-decisions" placeholder="예:&#10;1월 캠페인 런칭일은 1월 19일로 확정한다&#10;예산은 기존 계획안을 유지한다"></textarea>
+          </div>
+          <div class="field">
+            <label for="m-actions">할 일 <span class="sub">— 한 줄에 하나, 담당 | 기한 | 내용</span></label>
+            <textarea id="m-actions" placeholder="예:&#10;[기획1] | 2027-01-05 | 런칭 체크리스트 초안 작성&#10;[개발1] | 2027-01-12 | 랜딩 페이지 배포"></textarea>
+          </div>
+          <div class="field">
+            <label for="m-open">미해결 쟁점 <span class="sub">— 선택, 한 줄에 하나씩</span></label>
+            <textarea id="m-open" placeholder="예:&#10;예산 증액 여부는 다음 회의에서 결정"></textarea>
+          </div>
+          <div class="field">
+            <label for="m-next">다음 회의 안건 <span class="sub">— 선택</span></label>
+            <input type="text" id="m-next" placeholder="예: 예산 증액안 확정, 런칭 리허설 일정">
+
+          </div>
+
+          <div class="tool-actions">
+            <button type="button" class="btn-sm primary" id="build">회의록 만들기</button>
+            <button type="button" class="btn-sm" id="reset">입력 지우기</button>
+          </div>
+          <p class="tool-note" id="note">아직 비어 있습니다. 프리셋을 눌러 시작해 보세요.</p>
+        </div>
+
+        <div class="tool-panel">
+          <h2>2. 완성된 회의록</h2>
+          <p class="hint">복사해서 노션·메모·위키에 붙여넣고, <code>한 줄 요약</code>만 직접 채우면 됩니다.</p>
+          <pre class="tool-out" id="output" aria-live="polite">회의록이 여기에 표시됩니다.</pre>
+          <div class="tool-actions">
+            <button type="button" class="btn-sm primary" id="copy">복사하기</button>
+            <span class="counter" id="out-count" style="align-self:center;"></span>
+          </div>
+          <p class="tool-note">입력한 내용은 이 브라우저의 저장소(localStorage)에만 저장됩니다. 서버로 전송되지 않으며, '입력 지우기'를 누르면 삭제됩니다.</p>
+        </div>
+      </div>
+
+      <div class="callout tip" style="margin-top:26px;">
+        <span class="callout-title">회의록을 AI로 정리할 때 지킬 것</span>
+        <p>1) 실명·회사명이 들어간 원문을 그대로 넣지 말고, 참석자 이름은 <code>[참석자1]</code> 같은 역할명으로 바꾸세요. 2) 전사문보다 <strong>결정사항과 할 일</strong>을 먼저 적어 두면 요약 품질이 올라갑니다. 3) 담당자가 정해지지 않은 일은 비워 두지 말고 <code>[미지정]</code>으로 남겨 다음 회의에서 확인하세요.</p>
+        <p>회의록을 AI에 맡기기 전에 <a href="ai-input-check.html">AI 입력 보안 점검기</a>로 한 번 확인하면 좋습니다. 작성 절차는 <a href="../articles/ai-meeting-notes.html">회의록과 문서 요약을 AI로 자동화하는 루틴</a> 글에 정리해 두었습니다.</p>
+      </div>
+
+      <h2 style="margin-top:36px;">관련 글</h2>
+      <ul>
+        <li><a href="../articles/ai-meeting-notes.html">회의록과 문서 요약을 AI로 자동화하는 루틴</a> — 전사·구조화·추출·검수 4단계</li>
+        <li><a href="../articles/ai-doc-template.html">반복되는 문서 초안을 템플릿으로 바꾸는 법</a> — 회의록 틀을 파일로 유지하는 방법</li>
+        <li><a href="../articles/prod-weekly-review.html">주간 리뷰 30분: 한 주를 정리하는 체크리스트</a> — 회의록의 할 일을 다음 주 계획으로 넘기는 방법</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">W</span>
+          <span><span class="brand-name">워크플로우 노트</span><span class="brand-sub">IT·AI 실전 활용 가이드</span></span>
+        </a>
+        <p>일과 공부에 바로 쓰는 IT·AI 활용법을 정리합니다. 도구 소개보다 재현 가능한 절차와 판단 기준에 집중합니다.</p>
+      </div>
+      <nav class="footer-links" aria-label="사이트 정보">
+        <a href="index.html">도구</a>
+        <a href="../roadmap.html">읽는 순서</a>
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+        <a href="../contact.html">문의하기</a>
+        <a href="../updates.html">업데이트 기록</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 워크플로우 노트. All rights reserved.</span>
+      <span>이 사이트는 Google AdSense 광고를 통해 운영됩니다.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function () {
+  var ids = ["m-title", "m-when", "m-who", "m-goal", "m-decisions", "m-actions", "m-open", "m-next"];
+  var KEY = "wn-meeting-notes-builder";
+  var presets = {
+    decision: {
+      "m-title": "1월 캠페인 기획 회의",
+      "m-when": "2026-12-30 10:00~10:40",
+      "m-who": "[진행자], [기획1], [개발1], [디자인1]",
+      "m-goal": "1월 캠페인 일정 확정 및 담당자 배정",
+      "m-decisions": "1월 캠페인 런칭일은 1월 19일로 확정한다\n예산은 기존 계획안을 유지한다",
+      "m-actions": "[기획1] | 2027-01-05 | 런칭 체크리스트 초안 작성\n[개발1] | 2027-01-12 | 랜딩 페이지 배포\n[디자인1] | 2027-01-08 | 배너 시안 2종 공유",
+      "m-open": "예산 증액 여부는 다음 회의에서 결정",
+      "m-next": "예산 증액안 확정, 런칭 리허설 일정"
+    },
+    weekly: {
+      "m-title": "주간 팀 공유회",
+      "m-when": "2026-12-30 16:00~16:30",
+      "m-who": "[진행자], [팀원1], [팀원2], [팀원3]",
+      "m-goal": "이번 주 진행 상황 공유와 막힌 일 확인",
+      "m-decisions": "고객 문의 응대 템플릿을 팀 공용 문서로 통일한다",
+      "m-actions": "[팀원1] | 2027-01-02 | 문의 응대 템플릿 초안 정리\n[팀원2] | 2027-01-03 | 지난주 오류 3건 원인 정리",
+      "m-open": "디자인 시안 피드백 기한이 아직 정해지지 않음",
+      "m-next": "응대 템플릿 검토, 다음 분기 우선순위"
+    }
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function clean(text) {
+    return text.replace(/\r/g, "").split("\n").map(function (l) { return l.replace(/\s+$/, ""); }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+
+  function lines(id) {
+    return clean($(id).value).split("\n").map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 0; });
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      ids.forEach(function (id) { if (typeof data[id] === "string") $(id).value = data[id]; });
+    } catch (e) {}
+  }
+
+  function save() {
+    try {
+      var data = {};
+      ids.forEach(function (id) { data[id] = $(id).value; });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function build() {
+    var title = clean($("m-title").value) || "(회의명 미입력)";
+    var when = clean($("m-when").value);
+    var who = clean($("m-who").value);
+    var goal = clean($("m-goal").value);
+    var decisions = lines("m-decisions");
+    var actions = lines("m-actions");
+    var open = lines("m-open");
+    var next = clean($("m-next").value);
+
+    var out = [];
+    out.push("# " + title + " 회의록");
+    out.push("");
+    out.push("- 일시: " + (when || "(미입력)"));
+    out.push("- 참석: " + (who || "(미입력)"));
+    if (goal) out.push("- 목적: " + goal);
+    out.push("");
+    out.push("## 한 줄 요약");
+    out.push("(회의가 끝나면 한 문장으로 채우세요. 예: 1월 캠페인 런칭일을 1월 19일로 확정하고 담당자별 할 일을 배정함)");
+    out.push("");
+    out.push("## 결정사항");
+    if (decisions.length) {
+      decisions.forEach(function (d, i) { out.push((i + 1) + ". " + d.replace(/^\d+[\.\)]\s*/, "")); });
+    } else {
+      out.push("- (결정된 사항이 없으면 '결정사항 없음'이라고 명시하세요)");
+    }
+    out.push("");
+    out.push("## 할 일");
+    out.push("| 담당 | 기한 | 내용 |");
+    out.push("| --- | --- | --- |");
+    if (actions.length) {
+      actions.forEach(function (a) {
+        var parts = a.split("|").map(function (p) { return p.trim(); });
+        while (parts.length < 3) parts.push("");
+        out.push("| " + parts[0] + " | " + parts[1] + " | " + parts.slice(2).join(" / ") + " |");
+      });
+    } else {
+      out.push("| [미지정] | [미정] | (할 일을 적으세요) |");
+    }
+    out.push("");
+    out.push("## 미해결 쟁점");
+    if (open.length) {
+      open.forEach(function (o) { out.push("- " + o); });
+    } else {
+      out.push("- 없음");
+    }
+    out.push("");
+    out.push("## 다음 회의 안건");
+    out.push(next ? "- " + next : "- 없음");
+    out.push("");
+    out.push("---");
+    out.push("작성: 워크플로우 노트 회의록 템플릿 (https://tommy372354-spec.github.io/tools/meeting-notes-builder.html)");
+
+    var text = out.join("\n");
+    $("output").textContent = text;
+    $("out-count").textContent = text.length + "자";
+
+    var warn = [];
+    if (!decisions.length) warn.push("결정사항이 비어 있습니다");
+    if (!actions.length) warn.push("할 일이 비어 있습니다");
+    var badLines = actions.filter(function (a) { return a.split("|").length < 3; }).length;
+    if (badLines) warn.push("할 일 " + badLines + "건이 '담당 | 기한 | 내용' 형식이 아닙니다");
+    $("note").textContent = warn.length ? "확인이 필요합니다: " + warn.join(", ") + "." : "회의록이 만들어졌습니다. '한 줄 요약'만 채워 복사하세요.";
+    save();
+    return text;
+  }
+
+  function copyText(text) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); $("note").textContent = "복사했습니다."; } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        $("note").textContent = "복사했습니다.";
+      }, fallback);
+    } else { fallback(); }
+  }
+
+  document.querySelectorAll("[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-preset");
+      if (key === "clear") {
+        ids.forEach(function (id) { $(id).value = ""; });
+        $("output").textContent = "회의록이 여기에 표시됩니다.";
+        $("out-count").textContent = "";
+        $("note").textContent = "입력을 비웠습니다.";
+        save();
+        return;
+      }
+      var p = presets[key];
+      if (!p) return;
+      ids.forEach(function (id) { $(id).value = p[id] || ""; });
+      build();
+    });
+  });
+
+  $("build").addEventListener("click", build);
+  $("reset").addEventListener("click", function () {
+    ids.forEach(function (id) { $(id).value = ""; });
+    $("output").textContent = "회의록이 여기에 표시됩니다.";
+    $("out-count").textContent = "";
+    $("note").textContent = "아직 비어 있습니다. 프리셋을 눌러 시작해 보세요.";
+    save();
+  });
+  $("copy").addEventListener("click", function () { copyText(build()); });
+  ids.forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      save();
+      $("note").textContent = "'회의록 만들기'를 눌러 반영하세요.";
+    });
+  });
+
+  load();
+  if ($("m-title").value || $("m-decisions").value) { build(); }
+})();
+</script>
+</body>
+</html>

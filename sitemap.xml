@@ -2,55 +2,71 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tommy372354-spec.github.io/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/category/ai.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/category/productivity.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/category/web.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://tommy372354-spec.github.io/roadmap.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://tommy372354-spec.github.io/updates.html</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/tools/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/tools/prompt-builder.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/tools/meta-preview.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://tommy372354-spec.github.io/tools/ai-input-check.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://tommy372354-spec.github.io/tools/meeting-notes-builder.html</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/about.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/contact.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/privacy.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/terms.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/articles/ai-prompt-structure.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/articles/ai-data-security.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/articles/web-search-console.html</loc>
@@ -62,7 +78,7 @@
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/articles/ai-prompt-library.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/articles/prod-handover-doc.html</loc>
@@ -126,7 +142,7 @@
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/articles/web-seo-meta.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/articles/prod-inbox-zero.html</loc>
@@ -134,7 +150,7 @@
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/articles/ai-meeting-notes.html</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tommy372354-spec.github.io/articles/web-github-pages.html</loc>

@@ -8,6 +8,14 @@
 <link rel="canonical" href="https://tommy372354-spec.github.io/articles/ai-meeting-notes.html">
 <meta name="google-adsense-account" content="ca-pub-1731677814641937">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1731677814641937" crossorigin="anonymous"></script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PHFL5FTB9H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PHFL5FTB9H');
+</script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="회의록과 문서 요약을 AI로 자동화하는 루틴">
 <meta property="og:description" content="녹음 전사부터 결정사항 추출까지, 회의 직후 10분 안에 공유 가능한 회의록을 만드는 4단계 절차와 검수 체크리스트를 정리했습니다.">
@@ -17,7 +25,10 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "회의록과 문서 요약을 AI로 자동화하는 루틴", "description": "녹음 전사부터 결정사항 추출까지, 회의 직후 10분 안에 공유 가능한 회의록을 만드는 4단계 절차와 검수 체크리스트를 정리했습니다.", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "inLanguage": "ko", "author": {"@type": "Organization", "name": "워크플로우 노트 편집부"}, "publisher": {"@type": "Organization", "name": "워크플로우 노트"}, "mainEntityOfPage": "https://tommy372354-spec.github.io/articles/ai-meeting-notes.html"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "회의록과 문서 요약을 AI로 자동화하는 루틴", "description": "녹음 전사부터 결정사항 추출까지, 회의 직후 10분 안에 공유 가능한 회의록을 만드는 4단계 절차와 검수 체크리스트를 정리했습니다.", "datePublished": "2026-11-08", "dateModified": "2026-12-29", "inLanguage": "ko", "author": {"@type": "Organization", "name": "워크플로우 노트 편집부"}, "publisher": {"@type": "Organization", "name": "워크플로우 노트"}, "mainEntityOfPage": "https://tommy372354-spec.github.io/articles/ai-meeting-notes.html"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://tommy372354-spec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AI 활용", "item": "https://tommy372354-spec.github.io/category/ai.html"}, {"@type": "ListItem", "position": 3, "name": "회의록 자동화 루틴", "item": "https://tommy372354-spec.github.io/articles/ai-meeting-notes.html"}]}
 </script>
 </head>
 <body>
@@ -53,7 +64,7 @@
       <div class="article-meta">
         <span><strong>카테고리</strong> AI 활용</span>
         <span><strong>발행</strong> 2026년 11월 8일</span>
-        <span><strong>최종 확인</strong> 2026년 11월 8일</span>
+        <span><strong>최종 확인</strong> 2026년 12월 29일</span>
         <span><strong>분량</strong> 읽는 시간 약 8분</span>
       </div>
     </div>
@@ -62,6 +73,7 @@
       <div class="prose">
         <p>회의가 끝나면 늘 같은 일이 남습니다. 누군가는 회의록을 써야 하고, 대개 그 일은 회의를 진행한 사람에게 돌아옵니다. 문제는 회의록 작성이 <strong>기억에 의존하는 작업</strong>이라는 점입니다. 회의가 끝난 뒤 30분이 지나면 논의의 흐름은 흐려지고, 결정된 것과 논의만 된 것이 뒤섞입니다.</p>
         <p>AI를 쓰면 이 작업이 크게 줄어듭니다. 다만 "녹음 파일 넣고 요약해 줘"로는 부족합니다. 회의록에는 <strong>누가 무엇을 하기로 했는가</strong>가 남아야 하고, 그 정보는 요약이 아니라 추출에 가깝기 때문입니다. 이 글은 전사, 구조화, 추출, 검수의 네 단계로 그 과정을 정리합니다.</p>
+        <div class="callout tip"><span class="callout-title">회의록 틀을 매번 새로 만들지 않으려면</span><p>이 글의 구조(한 줄 요약·결정사항·할 일 표·미해결 쟁점)를 그대로 채워 주는 <a href="../tools/meeting-notes-builder.html">회의록 템플릿 빌더</a>를 함께 쓸 수 있습니다. 이름은 <code>[참석자1]</code>처럼 역할명으로 바꿔 넣으면 그대로 AI에 붙여넣을 수 있습니다.</p></div>
         <h2 id="s1">준비: 시작 전에 정할 세 가지</h2>
         <p>자동화는 도구보다 규칙에서 나옵니다. 회의를 시작하기 전에 다음 세 가지를 정해 두면 이후 과정이 절반으로 줄어듭니다.</p>
         <ul><li><strong>녹음과 전사에 대한 동의</strong>를 참석자에게 먼저 구합니다. 사내 규칙이 있는 곳이라면 그 규칙을 따르고, 외부 참석자가 있으면 녹음 사실을 명시합니다.</li><li><strong>회의 유형을 구분합니다.</strong> 의사결정 회의, 공유 회의, 브레인스토밍은 남겨야 하는 정보가 다릅니다. 유형을 정하면 요약 지시문도 유형별로 하나씩만 있으면 됩니다.</li><li><strong>결과물을 어디에 둘지 정합니다.</strong> 회의록이 메신저, 메일, 위키에 흩어지면 검색이 안 됩니다. 한 곳을 정하고 나머지는 링크로 연결합니다.</li></ul>
@@ -107,7 +119,7 @@
 
         <div class="author-box">
           <p><strong>워크플로우 노트 편집부</strong> — 이 글은 문서 작성·데이터 정리·사이트 운영을 직접 하면서 확인한 절차만 정리합니다. 화면과 명령은 2026년 12월 기준으로 다시 확인했고, 그 이후 바뀐 내용은 글 아래에 날짜와 함께 남깁니다.</p>
-          <p class="author-links">편집 원칙과 검수 기준은 <a href="../about.html#editorial">소개 페이지의 편집 원칙</a>에서, 오류 제보와 정정 요청은 <a href="../contact.html">문의 페이지</a>에서 받습니다. 이 글에서 틀린 부분을 찾으셨다면 알려 주세요. 확인 후 본문을 고치고 확인 날짜를 갱신합니다.</p>
+          <p class="author-links">편집 원칙과 검수 기준은 <a href="../about.html#editorial">소개 페이지의 편집 원칙</a>에서, 오류 제보와 정정 요청은 <a href="../contact.html">문의 페이지</a>에서 받습니다. 이 글에서 틀린 부분을 찾으셨다면 알려 주세요. 확인 후 본문을 고치고 확인 날짜를 갱신합니다. 글의 확인·수정 내역은 <a href="../updates.html">업데이트 기록</a>에 날짜별로 남깁니다.</p>
         </div>
       </div>
 
@@ -152,10 +164,12 @@
       </div>
       <nav class="footer-links" aria-label="사이트 정보">
         <a href="../tools/index.html">도구</a>
+        <a href="../roadmap.html">읽는 순서</a>
         <a href="../about.html">소개</a>
         <a href="../privacy.html">개인정보처리방침</a>
         <a href="../terms.html">이용약관</a>
         <a href="../contact.html">문의하기</a>
+        <a href="../updates.html">업데이트 기록</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </nav>
     </div>

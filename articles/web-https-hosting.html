@@ -8,6 +8,14 @@
 <link rel="canonical" href="https://tommy372354-spec.github.io/articles/web-https-hosting.html">
 <meta name="google-adsense-account" content="ca-pub-1731677814641937">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1731677814641937" crossorigin="anonymous"></script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PHFL5FTB9H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PHFL5FTB9H');
+</script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="HTTPS와 정적 호스팅은 어떻게 동작할까">
 <meta property="og:description" content="인증서가 발급되는 원리와 CDN이 파일을 전달하는 방식. 정적 호스팅의 구조, HTTPS가 필요한 이유, 자주 겪는 인증서 문제를 정리했습니다.">
@@ -18,6 +26,9 @@
 <link rel="stylesheet" href="../assets/css/style.css">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article", "headline": "HTTPS와 정적 호스팅은 어떻게 동작할까", "description": "인증서가 발급되는 원리와 CDN이 파일을 전달하는 방식. 정적 호스팅의 구조, HTTPS가 필요한 이유, 자주 겪는 인증서 문제를 정리했습니다.", "datePublished": "2026-11-27", "dateModified": "2026-12-13", "inLanguage": "ko", "author": {"@type": "Organization", "name": "워크플로우 노트 편집부"}, "publisher": {"@type": "Organization", "name": "워크플로우 노트"}, "mainEntityOfPage": "https://tommy372354-spec.github.io/articles/web-https-hosting.html"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://tommy372354-spec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "웹·노코드", "item": "https://tommy372354-spec.github.io/category/web.html"}, {"@type": "ListItem", "position": 3, "name": "HTTPS·정적 호스팅 원리", "item": "https://tommy372354-spec.github.io/articles/web-https-hosting.html"}]}
 </script>
 </head>
 <body>
@@ -112,7 +123,7 @@
 
         <div class="author-box">
           <p><strong>워크플로우 노트 편집부</strong> — 이 글은 문서 작성·데이터 정리·사이트 운영을 직접 하면서 확인한 절차만 정리합니다. 화면과 명령은 2026년 12월 기준으로 다시 확인했고, 그 이후 바뀐 내용은 글 아래에 날짜와 함께 남깁니다.</p>
-          <p class="author-links">편집 원칙과 검수 기준은 <a href="../about.html#editorial">소개 페이지의 편집 원칙</a>에서, 오류 제보와 정정 요청은 <a href="../contact.html">문의 페이지</a>에서 받습니다. 이 글에서 틀린 부분을 찾으셨다면 알려 주세요. 확인 후 본문을 고치고 확인 날짜를 갱신합니다.</p>
+          <p class="author-links">편집 원칙과 검수 기준은 <a href="../about.html#editorial">소개 페이지의 편집 원칙</a>에서, 오류 제보와 정정 요청은 <a href="../contact.html">문의 페이지</a>에서 받습니다. 이 글에서 틀린 부분을 찾으셨다면 알려 주세요. 확인 후 본문을 고치고 확인 날짜를 갱신합니다. 글의 확인·수정 내역은 <a href="../updates.html">업데이트 기록</a>에 날짜별로 남깁니다.</p>
         </div>
       </div>
 
@@ -161,10 +172,12 @@
       </div>
       <nav class="footer-links" aria-label="사이트 정보">
         <a href="../tools/index.html">도구</a>
+        <a href="../roadmap.html">읽는 순서</a>
         <a href="../about.html">소개</a>
         <a href="../privacy.html">개인정보처리방침</a>
         <a href="../terms.html">이용약관</a>
         <a href="../contact.html">문의하기</a>
+        <a href="../updates.html">업데이트 기록</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </nav>
     </div>

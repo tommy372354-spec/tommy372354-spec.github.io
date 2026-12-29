@@ -8,6 +8,14 @@
 <link rel="canonical" href="https://tommy372354-spec.github.io/articles/ai-data-security.html">
 <meta name="google-adsense-account" content="ca-pub-1731677814641937">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1731677814641937" crossorigin="anonymous"></script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PHFL5FTB9H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PHFL5FTB9H');
+</script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI에 회사 자료 넣어도 될까: 업무용 AI 입력 전 보안 점검 6단계">
 <meta property="og:description" content="챗GPT·제미나이 같은 AI에 업무 자료를 붙여넣기 전에 확인해야 할 것을 6단계로 정리했습니다. 입력하면 안 되는 정보 4종, 학습 사용 설정 끄는 법, 가명화 예시, 업무별 허용 등급표, 사고 발생 시 대응 순서, 10초 체크리스트까지 담았습니다.">
@@ -17,7 +25,10 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "AI에 회사 자료 넣어도 될까: 업무용 AI 입력 전 보안 점검 6단계", "description": "챗GPT·제미나이 같은 AI에 업무 자료를 붙여넣기 전에 확인해야 할 것을 6단계로 정리했습니다. 입력하면 안 되는 정보 4종, 학습 사용 설정 끄는 법, 가명화 예시, 업무별 허용 등급표, 사고 발생 시 대응 순서, 10초 체크리스트까지 담았습니다.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "ko", "author": {"@type": "Organization", "name": "워크플로우 노트 편집부"}, "publisher": {"@type": "Organization", "name": "워크플로우 노트"}, "mainEntityOfPage": "https://tommy372354-spec.github.io/articles/ai-data-security.html"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "AI에 회사 자료 넣어도 될까: 업무용 AI 입력 전 보안 점검 6단계", "description": "챗GPT·제미나이 같은 AI에 업무 자료를 붙여넣기 전에 확인해야 할 것을 6단계로 정리했습니다. 입력하면 안 되는 정보 4종, 학습 사용 설정 끄는 법, 가명화 예시, 업무별 허용 등급표, 사고 발생 시 대응 순서, 10초 체크리스트까지 담았습니다.", "datePublished": "2026-12-28", "dateModified": "2026-12-29", "inLanguage": "ko", "author": {"@type": "Organization", "name": "워크플로우 노트 편집부"}, "publisher": {"@type": "Organization", "name": "워크플로우 노트"}, "mainEntityOfPage": "https://tommy372354-spec.github.io/articles/ai-data-security.html"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://tommy372354-spec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AI 활용", "item": "https://tommy372354-spec.github.io/category/ai.html"}, {"@type": "ListItem", "position": 3, "name": "AI 입력 보안 6단계", "item": "https://tommy372354-spec.github.io/articles/ai-data-security.html"}]}
 </script>
 </head>
 <body>
@@ -53,7 +64,7 @@
       <div class="article-meta">
         <span><strong>카테고리</strong> AI 활용</span>
         <span><strong>발행</strong> 2026년 12월 28일</span>
-        <span><strong>최종 확인</strong> 2026년 12월 28일</span>
+        <span><strong>최종 확인</strong> 2026년 12월 29일</span>
         <span><strong>분량</strong> 읽는 시간 약 11분</span>
       </div>
     </div>
@@ -63,6 +74,7 @@
         <p>메일 답장 초안을 AI에게 맡기려고 고객 이름과 연락처가 담긴 메일을 통째로 복사해 붙여넣는 일은 흔합니다. 회의록을 요약해 달라며 참석자 실명과 계약 조건이 들어 있는 문서를 올리기도 합니다. 편해 보이지만, 그 순간 고객의 개인정보와 회사의 기밀이 내 통제 밖의 서버로 넘어간 것입니다.</p>
         <p>생성형 AI는 업무 속도를 크게 줄여 주지만, <strong>무엇을 입력하는지</strong>에 따라 도구가 아니라 사고의 원인이 됩니다. 문제는 대부분 악의가 아니라 습관에서 생깁니다. "이 정도는 괜찮겠지" 하고 붙여넣은 한 줄이 가장 위험합니다.</p>
         <p>이 글은 AI를 쓰지 말라는 이야기가 아닙니다. 업무에서 AI를 안전하게 쓰기 위해 <strong>입력 전에 확인할 6단계</strong>와 바로 쓸 수 있는 등급표·체크리스트를 정리합니다.</p>
+        <div class="callout tip"><span class="callout-title">붙여넣기 전에 10초 점검하고 싶다면</span><p>아래 6단계와 10개 체크리스트를 화면으로 만든 <a href="../tools/ai-input-check.html">AI 입력 보안 점검기</a>가 있습니다. 자료 유형을 고르고 항목을 체크하면 초록·노랑·빨강 등급과 남은 조치가 바로 나옵니다.</p></div>
         <h2 id="s1">먼저 짚어야 할 세 가지 오해</h2>
         <p>AI 입력 보안을 어렵게 만드는 건 기술이 아니라 오해입니다. 세 가지만 바로잡으면 판단 기준이 단순해집니다.</p>
         <div class="table-wrap"><table><thead><tr><th>흔한 오해</th><th>실제로 일어나는 일</th></tr></thead><tbody><tr><td>대화를 지우면 다 사라진다</td><td>지운 대화는 내 화면에서 안 보일 뿐, 이미 처리된 내용이나 서비스 로그까지 되돌리지는 못한다</td></tr><tr><td>무료라도 학습에 안 쓴다</td><td>개인용 무료·유료 계정은 설정에 따라 입력 내용을 모델 개선에 활용할 수 있다. 계정 설정을 직접 확인해야 한다</td></tr><tr><td>이름만 빼면 익명이다</td><td>직책·부서·계약 금액·날짜가 함께 있으면 특정인이 드러난다. 조합까지 봐야 한다</td></tr></tbody></table></div>
@@ -115,7 +127,7 @@
 
         <div class="author-box">
           <p><strong>워크플로우 노트 편집부</strong> — 이 글은 문서 작성·데이터 정리·사이트 운영을 직접 하면서 확인한 절차만 정리합니다. 화면과 명령은 2026년 12월 기준으로 다시 확인했고, 그 이후 바뀐 내용은 글 아래에 날짜와 함께 남깁니다.</p>
-          <p class="author-links">편집 원칙과 검수 기준은 <a href="../about.html#editorial">소개 페이지의 편집 원칙</a>에서, 오류 제보와 정정 요청은 <a href="../contact.html">문의 페이지</a>에서 받습니다. 이 글에서 틀린 부분을 찾으셨다면 알려 주세요. 확인 후 본문을 고치고 확인 날짜를 갱신합니다.</p>
+          <p class="author-links">편집 원칙과 검수 기준은 <a href="../about.html#editorial">소개 페이지의 편집 원칙</a>에서, 오류 제보와 정정 요청은 <a href="../contact.html">문의 페이지</a>에서 받습니다. 이 글에서 틀린 부분을 찾으셨다면 알려 주세요. 확인 후 본문을 고치고 확인 날짜를 갱신합니다. 글의 확인·수정 내역은 <a href="../updates.html">업데이트 기록</a>에 날짜별로 남깁니다.</p>
         </div>
       </div>
 
@@ -161,10 +173,12 @@
       </div>
       <nav class="footer-links" aria-label="사이트 정보">
         <a href="../tools/index.html">도구</a>
+        <a href="../roadmap.html">읽는 순서</a>
         <a href="../about.html">소개</a>
         <a href="../privacy.html">개인정보처리방침</a>
         <a href="../terms.html">이용약관</a>
         <a href="../contact.html">문의하기</a>
+        <a href="../updates.html">업데이트 기록</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </nav>
     </div>
